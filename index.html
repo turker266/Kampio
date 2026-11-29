@@ -558,24 +558,26 @@
     .slider-section {
       width: 100%; overflow: hidden;
       position: relative; background: #084c41;
-      touch-action: pan-y;
     }
     #heroSliderLanding .slide { height: 540px; }
     @media (max-width: 768px) { #heroSliderLanding .slide { height: 400px; } }
     @media (max-width: 480px) { #heroSliderLanding .slide { height: 320px; } }
+    /* Yerel kaydirma (scroll-snap): transform/transition kullanilmiyor, bu yuzden
+       mobil tarayicilarda "yarim kalmis / bolunmus slayt" gorunumu olusamaz. */
     .slider-track {
       display: flex;
-      transition: transform .6s cubic-bezier(.77,0,.175,1);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform: translate3d(0,0,0);
-      touch-action: pan-y;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
     }
+    .slider-track::-webkit-scrollbar { display: none; }
     .slide {
-      min-width: 100%; height: 480px;
+      flex: 0 0 100%; min-width: 100%; height: 480px;
       position: relative; overflow: hidden;
       display: flex; align-items: flex-end;
-      flex-shrink: 0;
+      scroll-snap-align: start; scroll-snap-stop: always;
     }
     .slide-bg-market      { background: linear-gradient(135deg, #0f6b5b 0%, #084c41 100%); }
     .slide-bg-akaryakit   { background: linear-gradient(135deg, #14806d 0%, #0a3d34 100%); }
@@ -592,9 +594,7 @@
       width: 100%; height: 100%;
       object-fit: cover;
       filter: saturate(1.08) brightness(0.92);
-      transition: transform 8s ease;
     }
-    .slide.active .slide-img { transform: scale(1.05); }
     .slide-content {
       position: relative; z-index: 2;
       padding: 48px 56px;
@@ -604,8 +604,7 @@
     .slide-bank {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 14px 6px 8px;
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.28);
       border: 1px solid rgba(255,255,255,0.2);
       border-radius: 999px;
       margin-bottom: 14px;
@@ -650,8 +649,7 @@
     .slider-prev, .slider-next {
       position: absolute; top: 50%; transform: translateY(-50%);
       z-index: 10; width: 44px; height: 44px;
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.3);
       border: 1px solid rgba(255,255,255,0.25);
       border-radius: 50%; color: white;
       font-size: 18px; cursor: pointer;
@@ -2465,6 +2463,8 @@
 
     track.innerHTML = "";
     dots.innerHTML = "";
+    track.scrollLeft = 0;
+    sliderIndex = 0;
 
     sliderItems.forEach((c, i) => {
       const bc = getBankClass(c.bank);
@@ -2483,7 +2483,7 @@
       const slide = document.createElement("div");
       slide.className = "slide";
       slide.innerHTML = `
-        <img class="slide-img" src="${bgImg}" alt="${esc(c.category)}" loading="${i===0?'eager':'lazy'}">
+        <img class="slide-img" src="${bgImg}" alt="${esc(c.category)}" loading="${i<2?'eager':'lazy'}">
         <div class="slide-content">
           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px">
             <div class="slide-bank">
@@ -2506,14 +2506,14 @@
       dots.appendChild(dot);
     });
 
-    // Slide CTA clicks
-    track.addEventListener("click", e => {
+    // Slide CTA clicks (onclick/onscroll atamasi: yeniden kurulumda dinleyici katlanmaz)
+    track.onclick = e => {
       const btn = e.target.closest("[data-slide-id]");
       if (btn) openDetail(btn.dataset.slideId);
-    });
-
-    goToSlide(0, trackId, dotsId, progressId);
-    startSliderTimer(trackId, dotsId, progressId);
+    };
+    track.onscroll = () => onTrackScroll(track);
+    sliderIndexApply(0);
+    startSliderTimer();
   }
 
   function buildSlider() {
@@ -2521,28 +2521,32 @@
     buildSliderIn("sliderTrackLanding", "sliderDotsLanding", "sliderProgressLanding", "sliderPrevLanding", "sliderNextLanding", "heroSliderLanding");
   }
 
-  let sliderAnimating = false;
+  const SLIDER_IDS = [
+    { track: "sliderTrack",        dots: "sliderDots",        progress: "sliderProgress",        wrap: "heroSlider" },
+    { track: "sliderTrackLanding", dots: "sliderDotsLanding", progress: "sliderProgressLanding", wrap: "heroSliderLanding" }
+  ];
+  let sliderUserTouching = false;
 
-  function goToSlide(idx, trackId="sliderTrack", dotsId="sliderDots", progressId="sliderProgress") {
-    // Bir gecis (transition) hala suruyorken ikinci bir cagri gelirse, transform
-    // iki hedef arasinda yarim kalabiliyordu (bolunmus/saplanmis gorunum hatasi).
-    // Devam eden bir animasyon varken yeni cagriyi yok sayarak bunu engelliyoruz.
-    if (sliderAnimating) return;
-    sliderAnimating = true;
-    setTimeout(() => { sliderAnimating = false; }, 650); // gecis suresi (.6s) + kucuk pay
-    sliderIndex = (idx + sliderItems.length) % sliderItems.length;
-    // Update both sliders in sync
-    ["sliderTrack","sliderTrackLanding"].forEach(tid => {
-      const t = document.getElementById(tid);
-      if (t) t.style.transform = `translate3d(-${sliderIndex * 100}%,0,0)`;
+  // Gorunen (display:none olmayan) izleri hedef slayda getirir.
+  function syncTracks(smooth) {
+    SLIDER_IDS.forEach(s => {
+      const t = document.getElementById(s.track);
+      if (!t || !t.clientWidth) return;
+      const target = sliderIndex * t.clientWidth;
+      if (Math.abs(t.scrollLeft - target) > 2) {
+        t.scrollTo({ left: target, behavior: smooth ? "smooth" : "auto" });
+      }
     });
-    ["sliderDots","sliderDotsLanding"].forEach(did => {
-      document.getElementById(did)?.querySelectorAll(".slider-dot").forEach((d,i) => {
+  }
+
+  // Nokta ve ilerleme cubugunu gunceller.
+  function sliderIndexApply(idx) {
+    sliderIndex = idx;
+    SLIDER_IDS.forEach(s => {
+      document.getElementById(s.dots)?.querySelectorAll(".slider-dot").forEach((d, i) => {
         d.classList.toggle("active", i === sliderIndex);
       });
-    });
-    ["sliderProgress","sliderProgressLanding"].forEach(pid => {
-      const p = document.getElementById(pid);
+      const p = document.getElementById(s.progress);
       if (p) {
         p.style.transition = "none";
         p.style.width = "0%";
@@ -2554,43 +2558,44 @@
     });
   }
 
-  function startSliderTimer() {
-    clearInterval(sliderTimer);
-    sliderTimer = setInterval(() => goToSlide(sliderIndex + 1), SLIDE_DURATION);
+  // Kullanici kaydirdiginda (veya otomatik kayma bittiginde) hangi slayt oldugunu bulur.
+  function onTrackScroll(track) {
+    clearTimeout(track.__settleT);
+    track.__settleT = setTimeout(() => {
+      if (!track.clientWidth) return;
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      if (idx !== sliderIndex && idx >= 0 && idx < sliderItems.length) {
+        sliderIndexApply(idx);
+        syncTracks(false);
+      }
+      if (!sliderUserTouching) startSliderTimer();
+    }, 120);
   }
 
-  // Guvenlik mekanizmasi: bazi mobil tarayicilarda GPU katmani "donuk" kalabiliyor.
-  // Sayfa tekrar gorunur olunca veya boyut degisince, transform'u gecissiz olarak
-  // dogru konuma zorla sabitleyip olasi donuk/yarim kalmis gorunumu duzeltir.
-  function snapSliderToCurrent() {
-    ["sliderTrack","sliderTrackLanding"].forEach(tid => {
-      const t = document.getElementById(tid);
-      if (!t) return;
-      t.style.transition = "none";
-      t.style.transform = `translate3d(-${sliderIndex * 100}%,0,0)`;
-      // reflow'u tetikleyip transition'i bir sonraki frame'de geri ac
-      void t.offsetHeight;
-      requestAnimationFrame(() => { t.style.transition = ""; });
-    });
+  function goToSlide(idx) {
+    const n = sliderItems.length;
+    if (!n) return;
+    const next = (idx + n) % n;
+    const wrapped = Math.abs(next - sliderIndex) > 1;
+    sliderIndexApply(next);
+    syncTracks(!wrapped);
   }
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) snapSliderToCurrent();
-  });
-  window.addEventListener("pageshow", snapSliderToCurrent);
+
+  function startSliderTimer() {
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(() => {
+      if (document.hidden || sliderUserTouching) return;
+      goToSlide(sliderIndex + 1);
+    }, SLIDE_DURATION);
+  }
+
+  // Sayfa tekrar gorunur olunca / boyut degisince izi hizala (gecissiz).
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncTracks(false); });
+  window.addEventListener("pageshow", () => syncTracks(false));
   window.addEventListener("resize", () => {
     clearTimeout(window.__sliderResizeT);
-    window.__sliderResizeT = setTimeout(snapSliderToCurrent, 150);
+    window.__sliderResizeT = setTimeout(() => syncTracks(false), 150);
   });
-  // iOS Safari'de adres cubugu gizlenip/gorununce viewport boyutu degisiyor;
-  // normal "resize" olayi bunu bazen gec/eksik yakaliyor. visualViewport API'si
-  // bu degisimi daha dogru yakalar, swipe sirasindaki "bolunmus gorunum" hatasini
-  // hedefliyor.
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", () => {
-      clearTimeout(window.__sliderVVResizeT);
-      window.__sliderVVResizeT = setTimeout(snapSliderToCurrent, 100);
-    });
-  }
 
   ["sliderPrev","sliderPrevLanding"].forEach(id => {
     document.getElementById(id)?.addEventListener("click", () => { goToSlide(sliderIndex-1); startSliderTimer(); });
@@ -2599,29 +2604,16 @@
     document.getElementById(id)?.addEventListener("click", () => { goToSlide(sliderIndex+1); startSliderTimer(); });
   });
 
-  // Pause on hover
-  ["heroSlider","heroSliderLanding"].forEach(id => {
-    document.getElementById(id)?.addEventListener("mouseenter", () => clearInterval(sliderTimer));
-    document.getElementById(id)?.addEventListener("mouseleave", () => startSliderTimer());
-  });
-
-  // Touch/swipe support
-  let touchStartX = 0;
-  ["heroSlider","heroSliderLanding"].forEach(id => {
-    document.getElementById(id)?.addEventListener("touchstart", e => {
-      touchStartX = e.touches[0].clientX;
-      clearInterval(sliderTimer); // mobilde autoplay ile swipe çakışmasını (görsel yırtılma) önler
-    }, { passive: true });
-    document.getElementById(id)?.addEventListener("touchend", e => {
-      // Eger parmak bir slider-prev/next butonunun ustunde birakildiysa, o butonun
-      // kendi click olayi zaten tetiklenecek — burada AYRICA swipe mantigiyla da
-      // goToSlide cagirmak, tek jesti CIFT sayip transform'u iki nokta arasinda
-      // yarim kalmis (bolunmus gorunum) durumuna dusurebiliyordu. Bu yuzden atla.
-      if (e.target.closest(".slider-prev, .slider-next")) { startSliderTimer(); return; }
-      const diff = touchStartX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 50) { goToSlide(diff > 0 ? sliderIndex+1 : sliderIndex-1); }
-      startSliderTimer();
-    }, { passive: true });
+  // Masaustunde fare ustundeyken dur; mobilde parmak degdigi surece otomatik kaymayi durdur.
+  SLIDER_IDS.forEach(s => {
+    const w = document.getElementById(s.wrap);
+    if (!w) return;
+    w.addEventListener("mouseenter", () => clearInterval(sliderTimer));
+    w.addEventListener("mouseleave", () => startSliderTimer());
+    w.addEventListener("touchstart", () => { sliderUserTouching = true; clearInterval(sliderTimer); }, { passive: true });
+    const end = () => { sliderUserTouching = false; startSliderTimer(); };
+    w.addEventListener("touchend", end, { passive: true });
+    w.addEventListener("touchcancel", end, { passive: true });
   });
 
 
