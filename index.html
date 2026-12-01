@@ -2470,12 +2470,23 @@
     [/iphone|akıllı telefon/, '12351691'],
     [/dizi|film|müzik|netflix|spotify|youtube|digit[uü]rk/, '12788660'],
     [/aidat|site yönetim|apartman/, '11631278'],
-    [/fatura/, '6964107']
+    [/fatura/, '6964107'],
+    [/arkadaş|öner|davet/, '8555287'],
+    [/emekli/, '7545210'],
+    [/başvur|müşteri ol|yeni müşteri|ilk kez/, '7620573']
   ];
+  /* Genel "Diğer" kampanyaları için ödeme temalı görseller (kampanyaya göre dağıtılır) */
+  const genericPool = ['9122014', '5332468', '12935076'];
   function getCampaignImage(c, big) {
     const t = ((c.title || '') + ' ' + (c.shortDescription || '')).toLocaleLowerCase('tr');
     for (const [re, id] of kwImages) {
       if (re.test(t)) return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&' + (big ? 'w=1200&h=500' : 'w=800&h=400') + '&fit=crop';
+    }
+    if (!c.category || c.category === 'Diğer' || !catImages[c.category]) {
+      let h = 0; const s = String(c.id || c.title || '');
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      const id = genericPool[h % genericPool.length];
+      return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&' + (big ? 'w=1200&h=500' : 'w=800&h=400') + '&fit=crop';
     }
     return big ? (sliderImages[c.category] || sliderImages['Diğer']) : getCatImage(c.category);
   }
