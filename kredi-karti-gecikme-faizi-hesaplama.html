@@ -37,7 +37,7 @@
       "name": "Kredi kartı gecikme faizi oranı ne kadar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TCMB'nin açıkladığı azami aylık gecikme faizi dönem borcuna göre değişir: 30.000 TL altında %3,55, 30.000-180.000 TL arasında %4,05, 180.000 TL üzerinde %4,55. Bankanız bu oranların altında bir oran uygulayabilir."
+        "text": "TCMB'nin açıkladığı azami aylık gecikme faizi dönem borcuna göre değişir: 30.000 TL altında %3,38, 30.000-180.000 TL arasında %3,88, 180.000 TL üzerinde %4,38. Bankanız bu oranların altında bir oran uygulayabilir."
       }
     },
     {
@@ -91,7 +91,7 @@
   "url": "https://www.kampio.com.tr/kredi-karti-gecikme-faizi-hesaplama.html",
   "description": "Kredi kartı asgari ödemesini geciktirirseniz ne kadar gecikme faizi ödersiniz? Gün sayısına göre, TCMB azami oranlarıyla, KKDF ve BSMV dahil hesaplayın.",
   "datePublished": "2026-11-22",
-  "dateModified": "2026-11-22",
+  "dateModified": "2026-12-01",
   "publisher": {
     "@type": "Organization",
     "name": "Kampio",
@@ -276,7 +276,7 @@
     <h1>Kredi Kartı Gecikme Faizi<br><em>Hesaplama</em></h1>
     <p class="hero-desc">Asgari ödemeyi son ödeme tarihinden sonra yatırırsanız ne kadar gecikme faizi ve vergi ödeyeceğinizi gün sayısına göre hesaplayın.</p>
     <div class="stat-row">
-      <div class="stat-chip red"><strong>%3,55 - %4,55</strong><span>Azami aylık gecikme faizi (TCMB)</span></div>
+      <div class="stat-chip red"><strong>%3,38 - %4,38</strong><span>Azami aylık gecikme faizi (TCMB)</span></div>
       <div class="stat-chip"><strong>%30</strong><span>Faize eklenen vergi (KKDF + BSMV)</span></div>
     </div>
   </section>
@@ -299,7 +299,7 @@
           <div class="form-field"><label for="gGun">Gecikme süresi (gün)</label><input class="form-input" id="gGun" type="number" value="15" min="1" step="1" inputmode="numeric"></div>
         </div>
         <div class="form-row one">
-          <div class="form-field"><label for="gOran">Aylık gecikme faizi (%) <span style="text-transform:none;font-weight:500">(boş bırakırsanız borç tutarına göre TCMB azami oranı)</span></label><input class="form-input" id="gOran" type="number" placeholder="Örn. 4,05" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="form-field"><label for="gOran">Aylık gecikme faizi (%) <span style="text-transform:none;font-weight:500">(boş bırakırsanız borç tutarına göre TCMB azami oranı)</span></label><input class="form-input" id="gOran" type="number" placeholder="Örn. 3,88" min="0" step="0.01" inputmode="decimal"></div>
         </div>
         <button class="calc-btn red" onclick="calcGecikme()">Gecikme Faizini Hesapla</button>
         <div class="result-box" id="gResult"></div>
@@ -312,15 +312,15 @@
       <h2>Kredi Kartı Gecikme Faizi Nasıl Hesaplanır?</h2>
       <p>Kart ekstrenizdeki <strong>asgari ödeme tutarını</strong> son ödeme tarihine kadar ödemezseniz, ödenmeyen kısma gecikme faizi işler. Faiz günlük hesaplanır: aylık gecikme faizi 30'a bölünür, gecikilen gün sayısıyla çarpılır ve sonuca %15 KKDF ile %15 BSMV eklenir.</p>
       <div class="formula-box">Gecikme faizi = Ödenmeyen asgari tutar × (aylık gecikme faizi ÷ 30) × gecikme günü × 1,30</div>
-      <p><strong>Örnek:</strong> Dönem borcu 40.000 TL, kart limiti 60.000 TL ise asgari ödeme %20'dir, yani 8.000,00 TL. Bu tutarı hiç ödemeyip 15 gün geciktirirseniz, 30.000-180.000 TL aralığındaki azami gecikme faizi olan %4,05 ile faiz 162,00 TL, vergilerle birlikte yaklaşık 210,60 TL olur.</p>
+      <p><strong>Örnek:</strong> Dönem borcu 40.000 TL, kart limiti 60.000 TL ise asgari ödeme %20'dir, yani 8.000,00 TL. Bu tutarı hiç ödemeyip 15 gün geciktirirseniz, 30.000-180.000 TL aralığındaki azami gecikme faizi olan %3,88 ile faiz 155,20 TL, vergilerle birlikte yaklaşık 201,76 TL olur.</p>
       <h3>Gecikme faizi oranları (aylık, TCMB azami)</h3>
       <p>TCMB, kredi kartı işlemlerinde uygulanacak azami faiz oranlarını belirler. Gecikme faizi, aynı dönem borcu diliminin akdi faizinden 0,30 puan yüksektir. Bankalar bu oranları aşamaz, altında bir oran uygulayabilir.</p>
       <div class="tbl-wrap"><table class="rate-table">
         <thead><tr><th>Dönem borcu</th><th>Akdi faiz</th><th>Gecikme faizi</th></tr></thead>
         <tbody>
-          <tr><td>30.000 TL altı</td><td>%3,25</td><td>%3,55</td></tr>
-          <tr><td>30.000 - 180.000 TL</td><td>%3,75</td><td>%4,05</td></tr>
-          <tr><td>180.000 TL üzeri</td><td>%4,25</td><td>%4,55</td></tr>
+          <tr><td>30.000 TL altı</td><td>%3,08</td><td>%3,38</td></tr>
+          <tr><td>30.000 - 180.000 TL</td><td>%3,58</td><td>%3,88</td></tr>
+          <tr><td>180.000 TL üzeri</td><td>%4,08</td><td>%4,38</td></tr>
         </tbody>
       </table></div>
       <h3>Gecikme faizi hangi tutara işler?</h3>
@@ -344,7 +344,7 @@
     <div class="info-section faq">
       <h2>Sık Sorulan Sorular</h2>
 <details><summary>Kredi kartı gecikme faizi nasıl hesaplanır?</summary><p>Ödenmeyen asgari ödeme tutarı, aylık gecikme faizinin 30'a bölünmesiyle bulunan günlük oran ve gecikme günü sayısıyla çarpılır. Çıkan faize %15 KKDF ve %15 BSMV eklenir. Yukarıdaki hesaplayıcı bu adımları sizin yerinize yapar.</p></details>
-<details><summary>Kredi kartı gecikme faizi oranı ne kadar?</summary><p>TCMB'nin açıkladığı azami aylık gecikme faizi dönem borcuna göre değişir: 30.000 TL altında %3,55, 30.000-180.000 TL arasında %4,05, 180.000 TL üzerinde %4,55. Bankanız bu oranların altında bir oran uygulayabilir.</p></details>
+<details><summary>Kredi kartı gecikme faizi oranı ne kadar?</summary><p>TCMB'nin açıkladığı azami aylık gecikme faizi dönem borcuna göre değişir: 30.000 TL altında %3,38, 30.000-180.000 TL arasında %3,88, 180.000 TL üzerinde %4,38. Bankanız bu oranların altında bir oran uygulayabilir.</p></details>
 <details><summary>Gecikme faizi hangi tutara işler?</summary><p>Gecikme faizi ödenmeyen asgari ödeme tutarına işler. Asgari tutarı ödediyseniz kalan borca gecikme faizi değil, daha düşük olan akdi faiz uygulanır.</p></details>
 <details><summary>Kredi kartı borcunu 1 gün geciktirirsem ne olur?</summary><p>Ödenmeyen asgari tutara o günden itibaren gecikme faizi işlemeye başlar. Tek günlük gecikmede tutar genelde küçüktür, ancak her gün biraz daha artar. Son ödeme tarihi konusundaki ayrıntıları rehber yazımızda bulabilirsiniz.</p></details>
 <details><summary>Gecikme faizine KKDF ve BSMV eklenir mi?</summary><p>Evet, kredi kartı faizlerinde olduğu gibi gecikme faizine de %15 KKDF ve %15 BSMV eklenir. Yani 100 TL faizin maliyeti 130 TL olur. Bu hesaplayıcı vergileri otomatik olarak ekler.</p></details>
@@ -379,7 +379,7 @@
 
 
   var ESIK = 100000, ESIK2 = 200000; // asgari ödeme limit eşikleri (BDDK, 19 Kasım 2026)
-  function tier(b) { return b < 30000 ? {akdi: 3.25, gec: 3.55} : b <= 180000 ? {akdi: 3.75, gec: 4.05} : {akdi: 4.25, gec: 4.55}; }
+  function tier(b) { return b < 30000 ? {akdi: 3.08, gec: 3.38} : b <= 180000 ? {akdi: 3.58, gec: 3.88} : {akdi: 4.08, gec: 4.38}; }
   function asgariOran(limit) { return limit > ESIK2 ? 0.40 : (limit > ESIK ? 0.30 : 0.20); }
 
   function calcGecikme() {

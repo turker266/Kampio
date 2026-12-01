@@ -45,7 +45,7 @@
       "name": "Kredi kartı akdi faiz oranı en fazla ne kadar olabilir?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "TCMB'nin açıkladığı azami aylık akdi faiz oranı dönem borcuna göre değişir: 30.000 TL altında %3,25, 30.000-180.000 TL arasında %3,75, 180.000 TL üzerinde %4,25. Bankalar bu oranların üzerine çıkamaz, altında bir oran uygulayabilir. Bu oranlar her ay yeniden belirlenir."
+        "text": "TCMB'nin açıkladığı azami aylık akdi faiz oranı dönem borcuna göre değişir: 30.000 TL altında %3,08, 30.000-180.000 TL arasında %3,58, 180.000 TL üzerinde %4,08. Bankalar bu oranların üzerine çıkamaz, altında bir oran uygulayabilir. Bu oranlar her ay yeniden belirlenir."
       }
     },
     {
@@ -75,7 +75,7 @@
   "url": "https://www.kampio.com.tr/kredi-karti-asgari-odeme-hesaplama.html",
   "description": "Kredi kartı asgari ödeme tutarını, faizi ve sadece asgari ödeme yaparsanız borcun kaç ayda biteceğini hesaplayın. BDDK ve TCMB oranlarıyla, vergiler dahil.",
   "datePublished": "2026-11-21",
-  "dateModified": "2026-11-22",
+  "dateModified": "2026-12-01",
   "publisher": {
     "@type": "Organization",
     "name": "Kampio",
@@ -250,7 +250,7 @@
     <p class="hero-desc">Dönem borcunuza göre asgari ödeme tutarını, ödeyeceğiniz faizi ve sadece asgari ödeme yaparsanız borcun kaç ayda biteceğini hesaplayın.</p>
     <div class="stat-row">
       <div class="stat-chip"><strong>%20 / %30 / %40</strong><span>Asgari ödeme (limit 100.000 TL ve altı / 200.000 TL'ye kadar / üstü)</span></div>
-      <div class="stat-chip red"><strong>%3,25 - %4,25</strong><span>Azami aylık akdi faiz (TCMB)</span></div>
+      <div class="stat-chip red"><strong>%3,08 - %4,08</strong><span>Azami aylık akdi faiz (TCMB)</span></div>
       <div class="stat-chip"><strong>%30</strong><span>Faize eklenen vergi (KKDF + BSMV)</span></div>
     </div>
   </section>
@@ -287,7 +287,7 @@
           </div>
           <div class="form-row">
             <div class="form-field"><label for="fLimit">Kart limiti (TL)</label><input class="form-input" id="fLimit" type="number" value="60000" min="0" step="1000" inputmode="decimal"></div>
-            <div class="form-field"><label for="fOran">Aylık akdi faiz (%) <span style="text-transform:none;font-weight:500">(boş bırakırsanız TCMB azami oranı)</span></label><input class="form-input" id="fOran" type="number" placeholder="Örn. 3,75" min="0" step="0.01" inputmode="decimal"></div>
+            <div class="form-field"><label for="fOran">Aylık akdi faiz (%) <span style="text-transform:none;font-weight:500">(boş bırakırsanız TCMB azami oranı)</span></label><input class="form-input" id="fOran" type="number" placeholder="Örn. 3,58" min="0" step="0.01" inputmode="decimal"></div>
           </div>
           <button class="calc-btn red" onclick="calcFaiz()">Faizi Hesapla</button>
           <div class="result-box" id="fResult"></div>
@@ -305,7 +305,7 @@
             <div class="form-field"><label for="sLimit">Kart limiti (TL)</label><input class="form-input" id="sLimit" type="number" value="120000" min="0" step="1000" inputmode="decimal"></div>
           </div>
           <div class="form-row one">
-            <div class="form-field"><label for="sOran">Aylık akdi faiz (%) <span style="text-transform:none;font-weight:500">(boş bırakırsanız borç tutarına göre TCMB azami oranı)</span></label><input class="form-input" id="sOran" type="number" placeholder="Örn. 3,75" min="0" step="0.01" inputmode="decimal"></div>
+            <div class="form-field"><label for="sOran">Aylık akdi faiz (%) <span style="text-transform:none;font-weight:500">(boş bırakırsanız borç tutarına göre TCMB azami oranı)</span></label><input class="form-input" id="sOran" type="number" placeholder="Örn. 3,58" min="0" step="0.01" inputmode="decimal"></div>
           </div>
           <button class="calc-btn blue" onclick="calcSim()">Simülasyonu Çalıştır</button>
           <div class="result-box" id="sResult"></div>
@@ -327,16 +327,16 @@
       <div class="tbl-wrap"><table class="rate-table">
         <thead><tr><th>Dönem borcu</th><th>Akdi faiz</th><th>Gecikme faizi</th></tr></thead>
         <tbody>
-          <tr><td>30.000 TL altı</td><td>%3,25</td><td>%3,55</td></tr>
-          <tr><td>30.000 - 180.000 TL</td><td>%3,75</td><td>%4,05</td></tr>
-          <tr><td>180.000 TL üzeri</td><td>%4,25</td><td>%4,55</td></tr>
+          <tr><td>30.000 TL altı</td><td>%3,08</td><td>%3,38</td></tr>
+          <tr><td>30.000 - 180.000 TL</td><td>%3,58</td><td>%3,88</td></tr>
+          <tr><td>180.000 TL üzeri</td><td>%4,08</td><td>%4,38</td></tr>
         </tbody>
       </table></div>
       <p>Hesaplanan faiz tutarına ek olarak <strong>%15 KKDF</strong> ve <strong>%15 BSMV</strong> eklenir. Yani 100 TL faizin gerçek maliyeti 130 TL'dir. Bu hesaplayıcı vergileri otomatik olarak ekler.</p>
       <h3>Hesaplama mantığı</h3>
       <div class="formula-box">Faiz + vergi = Kalan borç × aylık faiz × 1,30</div>
       <p>Dönem borcunun tamamını son ödeme tarihine kadar öderseniz akdi faiz işlemez. Asgari ödemeyi geciktirirseniz ödenmeyen kısma gecikme faizi uygulanır, bir takvim yılında 3 kez gecikme olursa kart nakit çekime kapanabilir. Gecikmenin maliyetini <a href="/kredi-karti-gecikme-faizi-hesaplama.html" style="color:#0f6b5b;font-weight:700">gecikme faizi hesaplama</a> sayfasında görebilirsiniz.</p>
-      <p>Borcu kapatmakta zorlanıyorsanız bankanızla yapılandırma görüşmesi yapabilirsiniz. Yapılandırmada uygulanacak azami aylık akdi faiz oranı %3,11'dir. Aylık ödemenizin nasıl değişeceğini <a href="/kredi-yapilandirma-hesaplama.html" style="color:#0f6b5b;font-weight:700">kredi yapılandırma hesaplama</a> sayfasında deneyebilirsiniz.</p>
+      <p>Borcu kapatmakta zorlanıyorsanız bankanızla yapılandırma görüşmesi yapabilirsiniz. Yapılandırmada uygulanacak azami aylık akdi faiz oranı %2,94'tür. Aylık ödemenizin nasıl değişeceğini <a href="/kredi-yapilandirma-hesaplama.html" style="color:#0f6b5b;font-weight:700">kredi yapılandırma hesaplama</a> sayfasında deneyebilirsiniz.</p>
 
       <h3>İlgili araçlar ve yazılar</h3>
       <div class="tools-grid">
@@ -357,7 +357,7 @@
       <h2>Sık Sorulan Sorular</h2>
 <details><summary>Kredi kartı asgari ödeme tutarı nasıl hesaplanır?</summary><p>Asgari ödeme, kart limitinize göre dönem borcunun yüzdesi olarak belirlenir. BDDK'nın 19 Kasım 2026 tarihli kararına göre kart limiti 100.000 TL ve altındaysa dönem borcunun %20'si, 100.000 TL ile 200.000 TL arasındaysa %30'u, 200.000 TL üzerindeyse %40'ıdır. Bankanız bu oranın üzerinde bir asgari ödeme isteyebilir.</p></details>
 <details><summary>Sadece asgari ödeme yaparsam ne olur?</summary><p>Dönem borcunun geri kalanına akdi faiz işler ve faize %15 KKDF ile %15 BSMV eklenir. Borç her ay azalır ama faiz yükü uzun süre devam eder. Üçüncü sekmede kendi tutarınızla kaç ayda biteceğini ve toplam ne kadar faiz ödeyeceğinizi görebilirsiniz.</p></details>
-<details><summary>Kredi kartı akdi faiz oranı en fazla ne kadar olabilir?</summary><p>TCMB'nin açıkladığı azami aylık akdi faiz oranı dönem borcuna göre değişir: 30.000 TL altında %3,25, 30.000-180.000 TL arasında %3,75, 180.000 TL üzerinde %4,25. Bankalar bu oranların üzerine çıkamaz, altında bir oran uygulayabilir. Bu oranlar her ay yeniden belirlenir.</p></details>
+<details><summary>Kredi kartı akdi faiz oranı en fazla ne kadar olabilir?</summary><p>TCMB'nin açıkladığı azami aylık akdi faiz oranı dönem borcuna göre değişir: 30.000 TL altında %3,08, 30.000-180.000 TL arasında %3,58, 180.000 TL üzerinde %4,08. Bankalar bu oranların üzerine çıkamaz, altında bir oran uygulayabilir. Bu oranlar her ay yeniden belirlenir.</p></details>
 <details><summary>Akdi faiz ile gecikme faizi arasındaki fark nedir?</summary><p>Asgari tutarı ya da üzerini ödediğinizde geri kalan borca akdi faiz işler. Asgari tutarın altında ödeme yaparsanız ödenmeyen asgari kısma daha yüksek olan gecikme faizi uygulanır. Üstelik kartınız nakit çekime ya da kullanıma kapanabilir.</p></details>
 <details><summary>Bu hesaplama kesin sonuç verir mi?</summary><p>Hayır, tahmini bir hesaplamadır. Bankanızın uyguladığı gerçek faiz oranı, ekstre kesim günü, faiz başlangıç tarihi ve varsa taksitli işlemler sonucu değiştirir. Kesin tutar için bankanızın ekstresine bakın.</p></details>
     </div>
@@ -378,7 +378,7 @@
 
   var ESIK = 100000, ESIK2 = 200000; // asgari ödeme limit eşikleri (BDDK, 19 Kasım 2026)
   var VERGI = 0.30;                  // %15 KKDF + %15 BSMV
-  function tier(b) { return b < 30000 ? {akdi: 3.25, gec: 3.55} : b <= 180000 ? {akdi: 3.75, gec: 4.05} : {akdi: 4.25, gec: 4.55}; }
+  function tier(b) { return b < 30000 ? {akdi: 3.08, gec: 3.38} : b <= 180000 ? {akdi: 3.58, gec: 3.88} : {akdi: 4.08, gec: 4.38}; }
   function asgariOran(limit) { return limit > ESIK2 ? 0.40 : (limit > ESIK ? 0.30 : 0.20); }
   function limitEtiket(limit) { return limit > ESIK2 ? '200.000 TL üzeri' : (limit > ESIK ? '100.000 - 200.000 TL arası' : '100.000 TL ve altı'); }
   function num(id) { var v = parseFloat(String(document.getElementById(id).value).replace(',', '.')); return isNaN(v) ? NaN : v; }
