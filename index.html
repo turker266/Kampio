@@ -507,6 +507,8 @@
     .bank-enpara .card::before, .bank-enpara .bank-logo { background: #7B2D8B; }
     .bank-enpara .bank-badge { background: #f5edf7; color: #7B2D8B; }
 
+    .bank-sekerbank .card::before, .bank-sekerbank .bank-logo { background: #D71920; }
+    .bank-sekerbank .bank-badge { background: #fdeaea; color: #a3121a; }
     .bank-default .card::before, .bank-default .bank-logo { background: var(--petrol); }
     .bank-default .bank-badge { background: var(--petrol-soft); color: var(--petrol-dark); }
 
@@ -2094,7 +2096,7 @@
   ];
 
   /* ── State ── */
-  const banks = ["Akbank","Garanti BBVA","Yapı Kredi","İş Bankası","Ziraat Bankası","VakıfBank","Halkbank","QNB Finansbank","DenizBank","TEB","ING","Enpara","ON Dijital","Odeabank","Alternatif Bank","CEPTETEB","GetirFinans"];
+  const banks = ["Akbank","Garanti BBVA","Yapı Kredi","İş Bankası","Ziraat Bankası","VakıfBank","Halkbank","QNB Finansbank","DenizBank","TEB","ING","Enpara","Şekerbank","ON Dijital","Odeabank","Alternatif Bank","CEPTETEB","GetirFinans"];
   const categories = ["Market","Akaryakıt","Restoran & Kafe","E-ticaret","Seyahat","Giyim","Teknoloji","Sağlık","Eğitim","Diğer"];
   let campaigns = [];
   let endingOnly = false;
@@ -2183,13 +2185,13 @@
     const leftText = left<0?"Süresi doldu":left===0?"Bugün bitiyor!":`${left} gün kaldı`;
     const bc = getBankClass(c.bank);
     const icon = getCatIcon(c.category);
-    const imgUrl = getCatImage(c.category);
+    const imgUrl = getCampaignImage(c);
     const div = document.createElement("div");
     div.className = "card bank-" + bc;
     div.style.cssText = "cursor:pointer";
     div.innerHTML = `
       <div style="margin:-18px -18px 12px -18px;height:130px;overflow:hidden;border-radius:12px 12px 0 0;position:relative;pointer-events:none">
-        <img src="${imgUrl}" alt="${esc(c.category)}" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none" onerror="this.style.display='none'">
+        <img src="${imgUrl}" alt="${esc(c.category)}" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none" onerror="this.onerror=function(){this.style.display='none'};this.src='${getCatImage(c.category)}'">
         <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,0.3));pointer-events:none"></div>
         <span class="reward" style="position:absolute;bottom:10px;right:10px;pointer-events:none">${esc(c.rewardLabel)}</span>
       </div>
@@ -2240,7 +2242,7 @@
     document.getElementById("detailContent").innerHTML = `
       <div class="detail-panel" style="padding:0;overflow:hidden">
         <div style="height:200px;overflow:hidden;position:relative">
-          <img src="${getCatImage(c.category)}" alt="${esc(c.category)}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.style.display='none'">
+          <img src="${getCampaignImage(c)}" alt="${esc(c.category)}" style="width:100%;height:100%;object-fit:cover" onerror="this.onerror=function(){this.parentElement.style.display='none'};this.src='${getCatImage(c.category)}'">
           <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.5) 100%)"></div>
         </div>
         <div style="padding:24px">
@@ -2429,14 +2431,14 @@
     'Yapı Kredi': 'yapikredi', 'İş Bankası': 'isbank',
     'Ziraat Bankası': 'ziraat', 'VakıfBank': 'vakif',
     'Halkbank': 'halkbank', 'QNB Finansbank': 'qnb',
-    'DenizBank': 'deniz', 'TEB': 'teb', 'ING': 'ing', 'Enpara': 'enpara'
+    'DenizBank': 'deniz', 'TEB': 'teb', 'ING': 'ing', 'Enpara': 'enpara', 'Şekerbank': 'sekerbank'
   };
 
   const bankInitials = {
     'Garanti BBVA': 'GB', 'Akbank': 'AK', 'Yapı Kredi': 'YK',
     'İş Bankası': 'İŞ', 'Ziraat Bankası': 'ZR', 'VakıfBank': 'VK',
     'Halkbank': 'HB', 'QNB Finansbank': 'QN', 'DenizBank': 'DB',
-    'TEB': 'TB', 'ING': 'IN', 'Enpara': 'EN'
+    'TEB': 'TB', 'ING': 'IN', 'Enpara': 'EN', 'Şekerbank': 'ŞB'
   };
 
   const catIcon = {
@@ -2459,6 +2461,24 @@
     'Diğer':           'https://images.pexels.com/photos/9122014/pexels-photo-9122014.jpeg?auto=compress&cs=tinysrgb&w=800&h=400&fit=crop'
   };
   function getCatImage(cat) { return catImages[cat] || catImages['Diğer']; }
+
+  /* Kampanya başlığındaki anahtar kelimeye göre özel görsel (yoksa kategori görseli) */
+  const kwImages = [
+    [/kozmetik|cosmetic|güzellik/, '3018845'],
+    [/çiçek/, '31497181'],
+    [/[iı]kea|mobilya|dekorasyon/, '5825398'],
+    [/iphone|akıllı telefon/, '12351691'],
+    [/dizi|film|müzik|netflix|spotify|youtube|digit[uü]rk/, '12788660'],
+    [/aidat|site yönetim|apartman/, '11631278'],
+    [/fatura/, '6964107']
+  ];
+  function getCampaignImage(c, big) {
+    const t = ((c.title || '') + ' ' + (c.shortDescription || '')).toLocaleLowerCase('tr');
+    for (const [re, id] of kwImages) {
+      if (re.test(t)) return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&' + (big ? 'w=1200&h=500' : 'w=800&h=400') + '&fit=crop';
+    }
+    return big ? (sliderImages[c.category] || sliderImages['Diğer']) : getCatImage(c.category);
+  }
 
   function getBankClass(bank) { return bankClass[bank] || 'default'; }
   function getBankInitials(bank) { return bankInitials[bank] || bank.slice(0,2).toUpperCase(); }
@@ -2520,7 +2540,7 @@
 
     sliderItems.forEach((c, i) => {
       const bc = getBankClass(c.bank);
-      const bgImg = sliderImages[c.category] || sliderImages['Diğer'];
+      const bgImg = getCampaignImage(c, true);
       const bankColors = {
         'Garanti BBVA': '#00A650', 'Akbank': '#e3001b',
         'Yapı Kredi': '#003087', 'İş Bankası': '#005EB8',
@@ -2535,7 +2555,7 @@
       const slide = document.createElement("div");
       slide.className = "slide";
       slide.innerHTML = `
-        <img class="slide-img" src="${bgImg}" alt="${esc(c.category)}" loading="${i<2?'eager':'lazy'}">
+        <img class="slide-img" src="${bgImg}" alt="${esc(c.category)}" loading="${i<2?'eager':'lazy'}" onerror="this.onerror=null;this.src='${sliderImages[c.category] || sliderImages['Diğer']}'">
         <div class="slide-content">
           <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px">
             <div class="slide-bank">
