@@ -509,6 +509,10 @@
 
     .bank-sekerbank .card::before, .bank-sekerbank .bank-logo { background: #D71920; }
     .bank-sekerbank .bank-badge { background: #fdeaea; color: #a3121a; }
+    .bank-kuveytturk .card::before, .bank-kuveytturk .bank-logo { background: #00843d; }
+    .bank-kuveytturk .bank-badge { background: #e8f3ef; color: #00843d; }
+    .bank-albaraka .card::before, .bank-albaraka .bank-logo { background: #0a7f8f; }
+    .bank-albaraka .bank-badge { background: #e8f3ef; color: #0a7f8f; }
     .bank-default .card::before, .bank-default .bank-logo { background: var(--petrol); }
     .bank-default .bank-badge { background: var(--petrol-soft); color: var(--petrol-dark); }
 
@@ -1100,6 +1104,9 @@
           <a href="/qnb.html">QNB</a>
           <a href="/enpara.html">Enpara</a>
           <a href="/sekerbank.html">Şekerbank</a>
+          <a href="/kuveytturk.html">Kuveyt Türk</a>
+          <a href="/albaraka.html">Albaraka Türk</a>
+          <a href="/bankalar.html"><b>Tüm Bankalar →</b></a>
         </div>
       </div>
       <div class="nav-dropdown">
@@ -1170,6 +1177,9 @@
   <a class="mobile-nav-link" href="/qnb.html" style="text-decoration:none;display:flex;align-items:center">QNB</a>
   <a class="mobile-nav-link" href="/enpara.html" style="text-decoration:none;display:flex;align-items:center">Enpara</a>
   <a class="mobile-nav-link" href="/sekerbank.html" style="text-decoration:none;display:flex;align-items:center">Şekerbank</a>
+  <a class="mobile-nav-link" href="/kuveytturk.html" style="text-decoration:none;display:flex;align-items:center">Kuveyt Türk</a>
+  <a class="mobile-nav-link" href="/albaraka.html" style="text-decoration:none;display:flex;align-items:center">Albaraka Türk</a>
+  <a class="mobile-nav-link" href="/bankalar.html" style="text-decoration:none;display:flex;align-items:center">Tüm Bankalar →</a>
   <div style="padding:6px 16px;font-size:11px;font-weight:800;color:#66736f;text-transform:uppercase;letter-spacing:0.06em;margin-top:4px">✨ Fırsatlar</div>
   <a class="mobile-nav-link" href="/halka-arz.html" style="text-decoration:none;display:flex;align-items:center">📈 Halka Arz</a>
   <a class="mobile-nav-link" href="/sifir-faiz.html" style="text-decoration:none;display:flex;align-items:center">✅ %0 Faizli Kredi</a>
@@ -1576,16 +1586,17 @@
           <div style="width:40px;height:40px;background:#d71920;border-radius:10px;display:grid;place-items:center;color:white;font-weight:900;font-size:13px;flex-shrink:0">Şekerbank</div>
           <div><div style="font-size:14px;font-weight:800">Şekerbank</div><div style="font-size:11px;color:#66736f;font-weight:600">Şeker Bonus Kart</div></div>
         </a>
-        <a href="#" onclick="document.querySelector('[data-nav=app]').click();return false" style="display:flex;align-items:center;gap:12px;padding:16px 20px;background:#f7faf9;border:1.5px solid #dbe8e4;border-radius:14px;text-decoration:none;font-weight:800;color:#182522" onmouseover="this.style.borderColor='#004B8D';this.style.background='#f0f4ff'" onmouseout="this.style.borderColor='#dbe8e4';this.style.background='#f7faf9'">
-          <div style="width:40px;height:40px;background:#004B8D;border-radius:10px;display:grid;place-items:center;color:white;font-weight:900;font-size:13px;flex-shrink:0">HB</div>
-          <div><div style="font-size:14px;font-weight:800">Halkbank</div><div style="font-size:11px;color:#66736f;font-weight:600">Paraf Kart</div></div>
+        <a href="/kuveytturk.html" style="display:flex;align-items:center;gap:12px;padding:16px 20px;background:#f7faf9;border:1.5px solid #dbe8e4;border-radius:14px;text-decoration:none;font-weight:800;color:#182522" onmouseover="this.style.borderColor='#00843d';this.style.background='#fffbf0'" onmouseout="this.style.borderColor='#00843d';this.style.background='#f7faf9'">
+          <div style="width:40px;height:40px;background:#00843d;border-radius:10px;display:grid;place-items:center;color:white;font-weight:900;font-size:13px;flex-shrink:0">Kuveyt Türk</div>
+          <div><div style="font-size:14px;font-weight:800">Kuveyt Türk</div><div style="font-size:11px;color:#66736f;font-weight:600">Sağlam Kart, Troy</div></div>
         </a>
-        <a href="#" onclick="document.querySelector('[data-nav=app]').click();return false" style="display:flex;align-items:center;gap:12px;padding:16px 20px;background:#f7faf9;border:1.5px solid #dbe8e4;border-radius:14px;text-decoration:none;font-weight:800;color:#182522" onmouseover="this.style.borderColor='#8B0000';this.style.background='#fff5f5'" onmouseout="this.style.borderColor='#dbe8e4';this.style.background='#f7faf9'">
-          <div style="width:40px;height:40px;background:#8B0000;border-radius:10px;display:grid;place-items:center;color:white;font-weight:900;font-size:13px;flex-shrink:0">QN</div>
-          <div><div style="font-size:14px;font-weight:800">QNB Finansbank</div><div style="font-size:11px;color:#66736f;font-weight:600">CardFinans</div></div>
+        <a href="/albaraka.html" style="display:flex;align-items:center;gap:12px;padding:16px 20px;background:#f7faf9;border:1.5px solid #dbe8e4;border-radius:14px;text-decoration:none;font-weight:800;color:#182522" onmouseover="this.style.borderColor='#0a7f8f';this.style.background='#fffbf0'" onmouseout="this.style.borderColor='#0a7f8f';this.style.background='#f7faf9'">
+          <div style="width:40px;height:40px;background:#0a7f8f;border-radius:10px;display:grid;place-items:center;color:white;font-weight:900;font-size:13px;flex-shrink:0">Albaraka Türk</div>
+          <div><div style="font-size:14px;font-weight:800">Albaraka Türk</div><div style="font-size:11px;color:#66736f;font-weight:600">World, Worldpuan</div></div>
         </a>
       </div>
 
+      <div style="text-align:center;margin-bottom:16px"><a href="/bankalar.html" style="font-weight:800;color:#0f6b5b;font-size:15px">Tüm bankaları listele →</a></div>
       <div style="text-align:center">
         <button type="button" data-nav="app" style="display:inline-flex;align-items:center;gap:8px;padding:14px 28px;background:#0f6b5b;color:white;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(15,107,91,0.25)">Tüm Kampanyaları Gör →</button>
       </div>
@@ -2096,7 +2107,7 @@
   ];
 
   /* ── State ── */
-  const banks = ["Akbank","Garanti BBVA","Yapı Kredi","İş Bankası","Ziraat Bankası","VakıfBank","Halkbank","QNB Finansbank","DenizBank","TEB","ING","Enpara","Şekerbank","ON Dijital","Odeabank","Alternatif Bank","CEPTETEB","GetirFinans"];
+  const banks = ["Akbank","Garanti BBVA","Yapı Kredi","İş Bankası","Ziraat Bankası","VakıfBank","Halkbank","QNB Finansbank","DenizBank","TEB","ING","Enpara","Şekerbank","Kuveyt Türk","Albaraka Türk","ON Dijital","Odeabank","Alternatif Bank","CEPTETEB","GetirFinans"];
   const categories = ["Market","Akaryakıt","Restoran & Kafe","E-ticaret","Seyahat","Giyim","Teknoloji","Sağlık","Eğitim","Diğer"];
   let campaigns = [];
   let endingOnly = false;
@@ -2431,14 +2442,16 @@
     'Yapı Kredi': 'yapikredi', 'İş Bankası': 'isbank',
     'Ziraat Bankası': 'ziraat', 'VakıfBank': 'vakif',
     'Halkbank': 'halkbank', 'QNB Finansbank': 'qnb',
-    'DenizBank': 'deniz', 'TEB': 'teb', 'ING': 'ing', 'Enpara': 'enpara', 'Şekerbank': 'sekerbank'
+    'DenizBank': 'deniz', 'TEB': 'teb', 'ING': 'ing', 'Enpara': 'enpara', 'Şekerbank': 'sekerbank',
+    'Kuveyt Türk': 'kuveytturk', 'Albaraka Türk': 'albaraka'
   };
 
   const bankInitials = {
     'Garanti BBVA': 'GB', 'Akbank': 'AK', 'Yapı Kredi': 'YK',
     'İş Bankası': 'İŞ', 'Ziraat Bankası': 'ZR', 'VakıfBank': 'VK',
     'Halkbank': 'HB', 'QNB Finansbank': 'QN', 'DenizBank': 'DB',
-    'TEB': 'TB', 'ING': 'IN', 'Enpara': 'EN', 'Şekerbank': 'ŞB'
+    'TEB': 'TB', 'ING': 'IN', 'Enpara': 'EN', 'Şekerbank': 'ŞB',
+    'Kuveyt Türk': 'KT', 'Albaraka Türk': 'AT'
   };
 
   const catIcon = {
