@@ -134,6 +134,21 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
 @media (max-width: 768px) { .cond-list li { flex-direction:column; align-items:flex-start; } .cond-list li span { text-align:left; } }
 a.page-tab{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 .page-tab:hover{color:#084c41}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
 </style>
 <script type="application/ld+json">
 {
@@ -143,7 +158,7 @@ a.page-tab{display:flex;align-items:center;justify-content:center;text-align:cen
  "url": "https://www.kampio.com.tr/emekli.html",
  "description": "Emekli promosyonu 2026: hangi banka ne kadar veriyor? ING, Yapı Kredi, Garanti BBVA, İş Bankası, DenizBank ve diğer bankaların promosyon tutarı, taahhüt süresi ve koşulları.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-12-03",
+ "dateModified": "2026-12-07",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -228,6 +243,7 @@ gtag('config', 'G-ECWKHQM6EG');
 <p>SGK emekli maaşını hangi bankaya taşırsanız ne kadar promosyon alırsınız?</p>
 </div>
 <div class="updated-badge"><span class="updated-dot"></span>3 Aralık 2026 — Güncellendi · Kaynak: Bankaların resmi kampanya sayfaları, basın haberleri</div>
+<div id="promoViz"></div>
 <div class="promo-table-wrap">
 <table class="promo-table">
 <thead>
@@ -366,5 +382,30 @@ Kampio
 })();
 </script>
 <script src="/kompiter.js" defer></script>
+<script>
+(function(){
+  try{
+    var rows=document.querySelectorAll('.promo-table tbody tr'),list=[];
+    rows.forEach(function(tr){
+      var nm=tr.querySelector('b'),am=tr.querySelector('.promo-amount'),dot=tr.querySelector('.bank-dot');
+      if(!nm||!am)return;
+      var v=parseInt(am.textContent.replace(/[^0-9]/g,''),10);
+      if(v)list.push({n:nm.textContent.trim(),v:v,c:dot?dot.style.background:'#0f6b5b'});
+    });
+    if(!list.length)return;
+    list.sort(function(a,b){return b.v-a.v});
+    var fmt=function(n){return n.toLocaleString('tr-TR')+' TL'};
+    var avg=Math.round(list.reduce(function(a,b){return a+b.v},0)/list.length);
+    var hi=list[0],lo=list[list.length-1],max=hi.v;
+    var bars=list.map(function(b){return '<div class="kp-bar"><div class="nm">'+b.n+'</div><div class="tr"><div class="fl" style="width:'+(b.v/max*100).toFixed(1)+'%;background:'+b.c+'"></div></div><div class="vl">'+Math.round(b.v/1000)+' bin</div></div>'}).join('');
+    document.getElementById('promoViz').innerHTML='<div class="kp-stats">'
+     +'<div class="kp-stat" style="--c:#16a34a"><small>En yüksek</small><b>'+fmt(hi.v)+'</b><span>'+hi.n+'</span></div>'
+     +'<div class="kp-stat" style="--c:#0f6b5b"><small>Ortalama</small><b>'+fmt(avg)+'</b><span>'+list.length+' banka</span></div>'
+     +'<div class="kp-stat" style="--c:#dc2626"><small>En düşük</small><b>'+fmt(lo.v)+'</b><span>'+lo.n+'</span></div>'
+     +'<div class="kp-stat" style="--c:#f59e0b"><small>Aradaki fark</small><b>'+fmt(hi.v-lo.v)+'</b><span>en yüksek ile en düşük</span></div></div>'
+     +'<div class="kp-chart"><h3>Bankaların duyurduğu en yüksek toplam promosyon</h3><p class="cap">Çubuklar bankanın duyurduğu üst tutarı gösterir. Maaşınıza ve koşullara göre alacağınız tutar daha düşük olabilir; ayrıntı aşağıdaki tabloda.</p>'+bars+'</div>';
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

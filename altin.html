@@ -32,7 +32,7 @@
     "url": "https://www.kampio.com.tr/altin.html",
     "description": "Canlı gram altın, çeyrek altın, tam altın ve döviz kurları.",
     "datePublished": "2026-06-09",
-    "dateModified": "2026-06-09",
+    "dateModified": "2026-12-07",
     "publisher": { "@type": "Organization", "name": "Kampio" }
   }
   </script>
@@ -138,7 +138,22 @@
       .fx-grid { grid-template-columns: 1fr; }
       .calc-grid { grid-template-columns: 1fr; }
     }
-  </style>
+  
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+</style>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ECWKHQM6EG"></script>
   <script>
@@ -207,6 +222,21 @@
       <div class="fx-card"><span class="fx-card-label">💵 USD/TRY</span><span class="fx-card-value loading" id="priceUsd">—</span></div>
       <div class="fx-card"><span class="fx-card-label">💶 EUR/TRY</span><span class="fx-card-value loading" id="priceEur">—</span></div>
       <div class="fx-card"><span class="fx-card-label">💷 GBP/TRY</span><span class="fx-card-value loading" id="priceGbp">—</span></div>
+    </div>
+  </section>
+
+  <section class="container kp-sum" style="margin-bottom:32px">
+    <div class="kp-chart"><h3>Altın türleri ağırlık olarak ne kadar?</h3><p class="cap">Yaklaşık saf altın ağırlıkları. Fiyat sırası da genelde bu orana yakındır; farkı işçilik ve satış makası yaratır.</p>
+      <div class="kp-bar"><div class="nm">Gram altın</div><div class="tr"><div class="fl" style="width:14.2%;background:#d4a017"></div></div><div class="vl">1 g</div></div>
+      <div class="kp-bar"><div class="nm">Çeyrek</div><div class="tr"><div class="fl" style="width:24.9%;background:#e0a800"></div></div><div class="vl">~1,75 g</div></div>
+      <div class="kp-bar"><div class="nm">Yarım</div><div class="tr"><div class="fl" style="width:49.9%;background:#c98f00"></div></div><div class="vl">~3,5 g</div></div>
+      <div class="kp-bar"><div class="nm">Tam altın</div><div class="tr"><div class="fl" style="width:100%;background:#b07800"></div></div><div class="vl">~7,02 g</div></div>
+    </div>
+    <div class="kp-stats">
+      <div class="kp-stat" style="--c:#d4a017"><small>Etken 1</small><b>Ons altın</b><span>Dünya piyasası fiyatı</span></div>
+      <div class="kp-stat" style="--c:#0f6b5b"><small>Etken 2</small><b>Dolar/TL</b><span>Kur arttıkça gram fiyatı yükselir</span></div>
+      <div class="kp-stat" style="--c:#2563eb"><small>Etken 3</small><b>Faiz kararları</b><span>Merkez bankası politikaları</span></div>
+      <div class="kp-stat" style="--c:#7c3aed"><small>Etken 4</small><b>Güvenli liman</b><span>Belirsizlikte talep artar</span></div>
     </div>
   </section>
 

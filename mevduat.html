@@ -28,7 +28,7 @@
     "url": "https://www.kampio.com.tr/mevduat.html",
     "description": "2026 güncel mevduat faiz oranları karşılaştırması ve faiz hesaplayıcı.",
     "datePublished": "2026-06-09",
-    "dateModified": "2026-12-03",
+    "dateModified": "2026-12-07",
     "publisher": { "@type": "Organization", "name": "Kampio" }
   }
   </script>
@@ -177,7 +177,22 @@
       .stat-card { min-width: 120px; }
       .result-grid { grid-template-columns: 1fr; }
     }
-  </style>
+  
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -284,6 +299,7 @@
       <button class="vade-tab" onclick="switchVade(12, this)">12 Ay</button>
     </div>
 
+    <div id="rateViz"></div>
     <p style="font-size:13px;color:#66736f;font-weight:600;margin-bottom:12px;padding:10px 14px;background:#fff7e6;border-radius:8px;border-left:3px solid #f59e0b">⚠️ 1 Ay sekmesindeki oranlar bankaların ilan ettiği 32 günlük oranlardır; tutar dilimine, yeni müşteri ve dijital ürün şartlarına göre değişebilir. 3, 6 ve 12 Ay sekmelerindeki oranlar 1 aylık orandan yaklaşık hesaplanmıştır. Kesin oranlar için bankaların resmi sitelerini veya mobil uygulamalarını kontrol edin.</p>
     <div class="rate-table-wrap">
       <table class="rate-table">
@@ -411,7 +427,28 @@
     renderTable(vade);
   }
 
+
+  function renderViz(vade) {
+    const el = document.getElementById("rateViz");
+    if (!el) return;
+    const sorted = [...bankRates].sort((a, b) => b.rates[vade] - a.rates[vade]);
+    const r = sorted.map(b => b.rates[vade]);
+    const avg = r.reduce((x, y) => x + y, 0) / r.length;
+    const hi = sorted[0], lo = sorted[sorted.length - 1];
+    const gap = calcMonthly(1000000, hi.rates[vade], vade) - calcMonthly(1000000, lo.rates[vade], vade);
+    const max = r[0];
+    const bars = sorted.slice(0, 10).map(b => `<div class="kp-bar"><div class="nm">${b.bank}</div><div class="tr"><div class="fl" style="width:${(b.rates[vade] / max * 100).toFixed(1)}%;background:${b.color}"></div></div><div class="vl">%${b.rates[vade].toFixed(1)}</div></div>`).join("");
+    el.innerHTML = `<div class="kp-stats">
+      <div class="kp-stat" style="--c:#16a34a"><small>En yüksek</small><b>%${hi.rates[vade].toFixed(1)}</b><span>${hi.bank}</span></div>
+      <div class="kp-stat" style="--c:#0f6b5b"><small>Ortalama</small><b>%${avg.toFixed(1)}</b><span>${sorted.length} banka</span></div>
+      <div class="kp-stat" style="--c:#dc2626"><small>En düşük</small><b>%${lo.rates[vade].toFixed(1)}</b><span>${lo.bank}</span></div>
+      <div class="kp-stat" style="--c:#f59e0b"><small>Aradaki fark</small><b>${formatTL(gap)}</b><span>1.000.000 TL, ${vade} ay brüt</span></div>
+    </div>
+    <div class="kp-chart"><h3>${vade} aylık vadede en yüksek 10 faiz</h3><p class="cap">Yıllık brüt oran, banka renkleriyle. Aynı paraya banka seçimiyle ne kadar fark oluştuğunu görün.</p>${bars}</div>`;
+  }
+
   function renderTable(vade) {
+    renderViz(vade);
     const sorted = [...bankRates].sort((a, b) => b.rates[vade] - a.rates[vade]);
     const amount = 1000000;
     const tbody = document.getElementById("rateTableBody");
