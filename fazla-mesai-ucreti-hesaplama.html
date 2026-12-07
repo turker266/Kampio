@@ -28,7 +28,7 @@
  "url": "https://www.kampio.com.tr/fazla-mesai-ucreti-hesaplama.html",
  "description": "%50 zamlı fazla mesai ve resmi tatil ücreti hesaplama.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-07",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -136,6 +136,22 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
 .page-tab:hover{background:#e7f5f1}
 .page-tab.active{background:#0f6b5b;color:white;border-color:#0f6b5b}
 .tz-one{display:grid;grid-template-columns:minmax(0,760px);gap:16px}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -164,6 +180,30 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Yaygın uygulamada aylık brüt maaş 30 güne ve günde 7,5 saate (aylık 225 saat) bölünür. İşyeri sözleşmesine göre farklılık gösterebilir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Fazla çalışma ile fazla sürelerle çalışma arasındaki fark nedir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Haftalık 45 saati aşan çalışma fazla çalışmadır ve %50 zamlı ödenir. Sözleşmede 45 saatten kısa haftalık süre varsa, o süre ile 45 saat arası çalışma fazla sürelerle çalışmadır ve %25 zamlı ödenir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yılda en fazla kaç saat fazla mesai yapılabilir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yılda en fazla 270 saat. Bu sınır işçiye bağlıdır; aşılsa bile çalışılan her saatin ücreti ödenmelidir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Fazla mesai yerine izin alınabilir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet, işçi isterse ücret yerine serbest zaman kullanabilir. Fazla çalışmanın her saati için 1 saat 30 dakika, fazla sürelerle çalışmanın her saati için 1 saat 15 dakika izin verilir."
    }
   }
  ]
@@ -289,6 +329,36 @@ gtag('config', 'G-ECWKHQM6EG');
 </div>
 </section>
 
+<section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#0f6b5b"><small>Haftalık sınır</small><b>45 saat</b><span>Üzeri fazla çalışma</span></div><div class="kp-stat" style="--c:#f59e0b"><small>Fazla çalışma</small><b>%50 zamlı</b><span>Saatlik ücret × 1,5</span></div><div class="kp-stat" style="--c:#2563eb"><small>Fazla sürelerle</small><b>%25 zamlı</b><span>Saatlik ücret × 1,25</span></div><div class="kp-stat" style="--c:#dc2626"><small>Yıllık üst sınır</small><b>270 saat</b><span>Kişi başına</span></div></div><div class="kp-chart"><h3>Örnek: saatlik brüt ücret 200 TL ise bir saatin karşılığı</h3><p class="cap">Aynı çalışma saatinin hangi durumda ne kadar ödendiğini karşılaştırın. Genel tatil çalışması günlük ücretin iki katı olarak hesaplanır; burada saatlik karşılığı gösterilmiştir.</p><div class="kp-bar"><div class="nm">Normal saat</div><div class="tr"><div class="fl" style="width:50.0%;background:#16a34a"></div></div><div class="vl">200 TL</div></div><div class="kp-bar"><div class="nm">Fazla sürelerle</div><div class="tr"><div class="fl" style="width:62.5%;background:#2563eb"></div></div><div class="vl">250 TL</div></div><div class="kp-bar"><div class="nm">Fazla çalışma</div><div class="tr"><div class="fl" style="width:75.0%;background:#f59e0b"></div></div><div class="vl">300 TL</div></div><div class="kp-bar"><div class="nm">Genel tatil</div><div class="tr"><div class="fl" style="width:100.0%;background:#dc2626"></div></div><div class="vl">400 TL</div></div></div>
+<div class="info-section">
+<h2>Fazla mesaide iki farklı oran var</h2>
+<p>İş Kanunu iki durumu ayırır. Haftalık çalışma süresi 45 saatse ve bunun üzerinde çalışılırsa buna <strong>fazla çalışma</strong> denir ve her saat normal saatlik ücretin %50 fazlasıyla ödenir. Sözleşmede haftalık süre 45 saatten kısa belirlenmişse (örneğin 40 saat), 40 ile 45 saat arasındaki çalışma <strong>fazla sürelerle çalışma</strong> sayılır ve %25 zamlı ödenir.</p>
+<h3>Örnek hesap</h3>
+<p>Sözleşmenizde haftalık 45 saat yazıyor ve saatlik brüt ücretiniz 200 TL olsun. Bir hafta 50 saat çalıştıysanız 5 saat fazla çalışma yaptınız:</p>
+<ul>
+<li>Fazla çalışma saat ücreti: 200 × 1,5 = 300 TL</li>
+<li>5 saat × 300 TL = <strong>1.500 TL brüt</strong></li>
+</ul>
+<p>Haftalık süreniz 40 saatse ve 45 saate kadar çalıştıysanız aynı 5 saat için saat başı 200 × 1,25 = 250 TL, toplam 1.250 TL brüt alırsınız. 45 saati aştığınız saatler yine %50 zamlı olur.</p>
+<h3>270 saat sınırı ne anlama geliyor?</h3>
+<p>Bir işçiye yılda en fazla 270 saat fazla çalışma yaptırılabilir. Bu sınır işyerine değil işçinin kendisine bağlıdır. Sınır aşılsa bile işveren çalışılan her saatin ücretini ödemek zorundadır. Ayrıca bir işçi günde en fazla 11 saat çalıştırılabilir.</p>
+<h3>Para yerine izin kullanılabilir mi?</h3>
+<p>İşçi isterse fazla çalışma ücreti yerine serbest zaman kullanabilir. Her saat fazla çalışma için 1 saat 30 dakika, her saat fazla sürelerle çalışma için 1 saat 15 dakika serbest zaman verilir.</p>
+<h3>İşçi fazla mesaiyi reddedebilir mi?</h3>
+<p>Fazla mesai yaptırılabilmesi için işçinin onayı gerekir. Fazla çalıştığınız saatlerin ücret pusulasında ayrıca görünüp görünmediğini kontrol etmek de işe yarar.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>Fazla çalışma ile fazla sürelerle çalışma arasındaki fark nedir?</h3>
+<p>Haftalık 45 saati aşan çalışma fazla çalışmadır ve %50 zamlı ödenir. Sözleşmede 45 saatten kısa haftalık süre varsa, o süre ile 45 saat arası çalışma fazla sürelerle çalışmadır ve %25 zamlı ödenir.</p>
+<h3>Yılda en fazla kaç saat fazla mesai yapılabilir?</h3>
+<p>Yılda en fazla 270 saat. Bu sınır işçiye bağlıdır; aşılsa bile çalışılan her saatin ücreti ödenmelidir.</p>
+<h3>Fazla mesai yerine izin alınabilir mi?</h3>
+<p>Evet, işçi isterse ücret yerine serbest zaman kullanabilir. Fazla çalışmanın her saati için 1 saat 30 dakika, fazla sürelerle çalışmanın her saati için 1 saat 15 dakika izin verilir.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.alomaliye.com/2026/07/20/fazla-calisma-ve-fazla-surelerle-calisma-ispat-yuku-vergi-sgk-rehberi/" target="_blank" rel="noopener noreferrer">Alomaliye – Fazla çalışma ve fazla sürelerle çalışma rehberi</a></li><li><a href="https://www.haberturk.com/fazla-calisma-ucretinde-bu-sinira-dikkat-3185664-ekonomi" target="_blank" rel="noopener noreferrer">Habertürk – Fazla çalışma ücretinde dikkat edilecek sınır</a></li></ul>
+<p class="upd">Bu bölüm 7 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
+</div>
+</section>
 <section class="container other-tools">
 <h2 style="font-size:20px;font-weight:900;color:#084c41;margin-bottom:6px">Diğer Finansal Araçlar</h2>
 <p style="color:#66736f;font-size:14px;margin-bottom:16px">Kampio ile tüm finansal hesaplamalarınızı yapın.</p>

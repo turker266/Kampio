@@ -28,7 +28,7 @@
  "url": "https://www.kampio.com.tr/ihbar-tazminati-hesaplama.html",
  "description": "Çalışma süresine göre ihbar süresi ve ihbar tazminatı hesaplama.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-07",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -136,6 +136,22 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
 .page-tab:hover{background:#e7f5f1}
 .page-tab.active{background:#0f6b5b;color:white;border-color:#0f6b5b}
 .tz-one{display:grid;grid-template-columns:minmax(0,760px);gap:16px}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -164,6 +180,30 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "İhbar tazminatı brüt tutar üzerinden hesaplanır; gelir vergisi ve damga vergisine tabidir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sözleşmede daha kısa ihbar süresi yazıyorsa ne olur?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kanundaki süreler asgari sürelerdir. Sözleşmede bundan kısa bir süre yazsa bile 2, 4, 6 ve 8 haftalık süreler geçerli olur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "İhbar süresi yazılı mı bildirilmeli?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. 4857 sayılı Kanun'un 17. maddesine göre feshi isteyen taraf bunu yazılı olarak ve çalışma süresinin gerektirdiği bildirim süresine uyarak diğer tarafa iletmelidir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Aynı maaşla çalışma süresi uzadıkça ihbar tazminatı ne kadar artar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aylık brüt 30.000 TL örneğinde 6 aydan az çalışmada 14.000 TL, 3 yıldan fazla çalışmada 56.000 TL çıkar; yani süre dört katına çıkınca tutar da dört katına çıkar."
    }
   }
  ]
@@ -259,6 +299,37 @@ gtag('config', 'G-ECWKHQM6EG');
 </div>
 </section>
 
+<section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#16a34a"><small>2 hafta</small><b>14 gün</b><span>6 aydan az çalışma</span></div><div class="kp-stat" style="--c:#0f6b5b"><small>4 hafta</small><b>28 gün</b><span>6 ay – 1,5 yıl</span></div><div class="kp-stat" style="--c:#f59e0b"><small>6 hafta</small><b>42 gün</b><span>1,5 – 3 yıl</span></div><div class="kp-stat" style="--c:#dc2626"><small>8 hafta</small><b>56 gün</b><span>3 yıldan fazla</span></div></div><div class="kp-chart"><h3>Örnek: aylık brüt 30.000 TL ile ihbar tazminatı</h3><p class="cap">Aynı maaşla çalışma süresine göre brüt tutar. Günlük ücret 30.000 / 30 = 1.000 TL kabul edilmiştir.</p><div class="kp-bar"><div class="nm">2 hafta</div><div class="tr"><div class="fl" style="width:25.0%;background:#16a34a"></div></div><div class="vl">14.000 TL</div></div><div class="kp-bar"><div class="nm">4 hafta</div><div class="tr"><div class="fl" style="width:50.0%;background:#0f6b5b"></div></div><div class="vl">28.000 TL</div></div><div class="kp-bar"><div class="nm">6 hafta</div><div class="tr"><div class="fl" style="width:75.0%;background:#f59e0b"></div></div><div class="vl">42.000 TL</div></div><div class="kp-bar"><div class="nm">8 hafta</div><div class="tr"><div class="fl" style="width:100.0%;background:#dc2626"></div></div><div class="vl">56.000 TL</div></div></div>
+<div class="info-section">
+<h2>İhbar tazminatı nasıl hesaplanır? Adım adım örnek</h2>
+<p>İhbar tazminatı, iş sözleşmesini fesheden tarafın bildirim süresine uymadığında karşı tarafa ödediği tazminattır. Hesap iki adımdan oluşur: önce çalışma sürenize göre bildirim süresi bulunur, sonra bu süre günlük brüt ücretle çarpılır.</p>
+<ul>
+<li><strong>1. adım:</strong> Çalışma süreniz 3 yıldan fazlaysa bildirim süreniz 8 hafta, yani 56 gündür.</li>
+<li><strong>2. adım:</strong> Aylık brüt ücretiniz 30.000 TL ise günlük brüt ücret 1.000 TL eder.</li>
+<li><strong>3. adım:</strong> 56 gün × 1.000 TL = 56.000 TL brüt ihbar tazminatı.</li>
+</ul>
+<p>Yukarıdaki grafik aynı maaşla diğer çalışma sürelerinde ne çıktığını gösteriyor. Gerçek tutarınız maaşınıza ve çalışma sürenize göre değişir; yukarıdaki hesaplayıcıyla kendi rakamlarınızı deneyebilirsiniz.</p>
+<h3>Bildirim süresi bölünemez</h3>
+<p>Süre, işe son verileceği bildirimden sonra başlar ve bölünerek kısmen uygulanamaz. İşveren bildirim süresinin sadece bir kısmını kullandırırsa tazminat, sürenin tamamı esas alınarak ödenir. Süre boyunca işçinin günde 2 saat iş arama izni vardır.</p>
+<h3>Kimler ihbar tazminatı alamaz?</h3>
+<ul>
+<li>Kendi isteğiyle istifa eden işçi, işverenden ihbar tazminatı alamaz. İstifa eden işçi bildirim süresine uymazsa işveren aksine ondan tazminat isteyebilir.</li>
+<li>İş sözleşmesini haklı bir nedene dayanarak fesheden taraf, karşı tarafa ihbar tazminatı ödemek zorunda değildir.</li>
+<li>Ev hizmetleri ve küçük tarım işletmeleri gibi bazı işler Türk Borçlar Kanunu'na tabidir ve süreleri farklıdır. Bu sayfadaki 2, 4, 6 ve 8 haftalık süreler 4857 sayılı İş Kanunu kapsamındaki işçiler içindir.</li>
+</ul>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>Sözleşmede daha kısa ihbar süresi yazıyorsa ne olur?</h3>
+<p>Kanundaki süreler asgari sürelerdir. Sözleşmede bundan kısa bir süre yazsa bile 2, 4, 6 ve 8 haftalık süreler geçerli olur.</p>
+<h3>İhbar süresi yazılı mı bildirilmeli?</h3>
+<p>Evet. 4857 sayılı Kanun'un 17. maddesine göre feshi isteyen taraf bunu yazılı olarak ve çalışma süresinin gerektirdiği bildirim süresine uyarak diğer tarafa iletmelidir.</p>
+<h3>Aynı maaşla çalışma süresi uzadıkça ihbar tazminatı ne kadar artar?</h3>
+<p>Aylık brüt 30.000 TL örneğinde 6 aydan az çalışmada 14.000 TL, 3 yıldan fazla çalışmada 56.000 TL çıkar; yani süre dört katına çıkınca tutar da dört katına çıkar.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.csgb.gov.tr/sikca-sorulan-sorular/calisma-genel-mudurlugu/%C4%B1s-kanunu/" target="_blank" rel="noopener noreferrer">Çalışma ve Sosyal Güvenlik Bakanlığı – İş Kanunu SSS</a></li><li><a href="https://www.turmob.org.tr/arsiv/mbs/pratikBilgiler/24-ihbar_bildirim.pdf" target="_blank" rel="noopener noreferrer">TÜRMOB – İhbar bildirim süreleri</a></li></ul>
+<p class="upd">Bu bölüm 7 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
+</div>
+</section>
 <section class="container other-tools">
 <h2 style="font-size:20px;font-weight:900;color:#084c41;margin-bottom:6px">Diğer Finansal Araçlar</h2>
 <p style="color:#66736f;font-size:14px;margin-bottom:16px">Kampio ile tüm finansal hesaplamalarınızı yapın.</p>
