@@ -28,7 +28,7 @@
  "url": "https://www.kampio.com.tr/kidem-tazminati-hesaplama.html",
  "description": "Brüt maaş ve çalışma süresiyle kıdem tazminatı hesaplama, güncel tavanla.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-07",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -136,6 +136,22 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
 .page-tab:hover{background:#e7f5f1}
 .page-tab.active{background:#0f6b5b;color:white;border-color:#0f6b5b}
 .tz-one{display:grid;grid-template-columns:minmax(0,760px);gap:16px}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -172,6 +188,30 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Aynı işyerinde en az 1 yıl çalışmış olmak ve iş sözleşmesinin kanunda sayılan hallerden biriyle sona ermesi gerekir: işverenin haklı neden olmadan feshi, işçinin haklı nedenle feshi, emeklilik, askerlik, kadın işçinin evlilikten itibaren 1 yıl içinde ayrılması gibi. Kendi isteğiyle istifa eden işçi genel olarak kıdem tazminatı alamaz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kıdem tazminatı alacağı için zamanaşımı kaç yıl?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kıdem tazminatı alacağı 5 yıllık zamanaşımına tabidir. İş sözleşmesinin sona erdiği tarihten itibaren hakkınızı aramanız gerekir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kıdem tazminatında giydirilmiş ücret ne demektir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Düzenli ve sürekli yol, yemek, prim, ikramiye gibi ödemelerin de eklendiği brüt ücrettir. Hesap bu tutar üzerinden yapılır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "11 ay çalışan kıdem tazminatı alabilir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Kıdem tazminatı için aynı işverenin yanında en az 1 yıl çalışmış olmak gerekir."
    }
   }
  ]
@@ -273,6 +313,44 @@ gtag('config', 'G-ECWKHQM6EG');
 </div>
 </section>
 
+<section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#16a34a"><small>1 yıl şartı</small><b>Aynı işyeri</b><span>En az 1 yıl çalışma</span></div><div class="kp-stat" style="--c:#0f6b5b"><small>Hesap</small><b>30 gün × yıl</b><span>Giydirilmiş brüt ücret</span></div><div class="kp-stat" style="--c:#f59e0b"><small>Kesinti</small><b>Damga vergisi</b><span>Binde 7,59</span></div><div class="kp-stat" style="--c:#2563eb"><small>Zamanaşımı</small><b>5 yıl</b><span>Kıdem tazminatı alacağı</span></div></div><div class="kp-chart"><h3>Örnek: giydirilmiş brüt 40.000 TL ile kıdem tazminatı</h3><p class="cap">Aynı maaşla çalışma yılına göre brüt tutar (maaş tavanın altında kabul edilmiştir).</p><div class="kp-bar"><div class="nm">1 yıl</div><div class="tr"><div class="fl" style="width:10.0%;background:#16a34a"></div></div><div class="vl">40.000 TL</div></div><div class="kp-bar"><div class="nm">3 yıl</div><div class="tr"><div class="fl" style="width:30.0%;background:#0f6b5b"></div></div><div class="vl">120.000 TL</div></div><div class="kp-bar"><div class="nm">5 yıl</div><div class="tr"><div class="fl" style="width:50.0%;background:#f59e0b"></div></div><div class="vl">200.000 TL</div></div><div class="kp-bar"><div class="nm">10 yıl</div><div class="tr"><div class="fl" style="width:100.0%;background:#dc2626"></div></div><div class="vl">400.000 TL</div></div></div>
+<div class="info-section">
+<h2>Kıdem tazminatı hesabı: adım adım örnek</h2>
+<p>Her tam çalışma yılı için 30 günlük brüt ücret, yani bir aylık giydirilmiş brüt ücret ödenir. Artan ay ve günler de oransal olarak eklenir.</p>
+<ul>
+<li><strong>Çalışma süresi:</strong> 5 yıl 6 ay, yani 5,5 yıl.</li>
+<li><strong>Giydirilmiş brüt ücret:</strong> Aylık 40.000 TL (tavanın altında).</li>
+<li><strong>Brüt tazminat:</strong> 40.000 × 5,5 = 220.000 TL.</li>
+<li><strong>Damga vergisi:</strong> 220.000 × 0,00759 = 1.669,80 TL.</li>
+<li><strong>Eline geçen:</strong> 220.000 − 1.669,80 = 218.330,20 TL.</li>
+</ul>
+<p>Maaşınız tavanı aşıyorsa her yıl için tavan tutarı esas alınır. Örneğin aylık brüt ücreti 100.000 TL olan ve 1 yıl çalışmış biri, 100.000 TL değil sayfadaki güncel tavan tutarı üzerinden hesaplanır.</p>
+<h3>Giydirilmiş ücret nedir?</h3>
+<p>Sadece maaş değil, düzenli ve süreklilik gösteren yol, yemek, ikramiye ve prim gibi ödemelerin de eklendiği brüt ücrettir. Bordronuzdaki yan ödemeleri toplamayı unutmayın; unutursanız tutar eksik çıkar.</p>
+<h3>Hangi durumlarda hak doğar?</h3>
+<ul>
+<li>İşverenin işçiyi haklı bir neden olmadan işten çıkarması.</li>
+<li>İşçinin ücretin ödenmemesi gibi haklı bir nedenle iş sözleşmesini feshetmesi.</li>
+<li>Emeklilik için gereken şartları (yaş hariç sigortalılık süresi ve prim günü) tamamlayıp işten ayrılma.</li>
+<li>Muvazzaf askerlik nedeniyle ayrılma.</li>
+<li>Kadın işçinin evlendiği tarihten itibaren 1 yıl içinde, evliliği belgeleyerek kendi isteğiyle ayrılması.</li>
+<li>İşçinin ölümü; bu durumda tazminat mirasçılarına ödenir.</li>
+</ul>
+<h3>İhbar tazminatından farkı</h3>
+<p>Kıdem tazminatı çalışma yılına, ihbar tazminatı bildirim süresine bağlıdır. Kıdem tazminatından yalnızca damga vergisi kesilir; ihbar tazminatında ise gelir vergisi de kesilir. İkisi için ayrı hesaplayıcılarımız var: <a href="/ihbar-tazminati-hesaplama.html">ihbar tazminatı hesaplama</a>.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>Kıdem tazminatı alacağı için zamanaşımı kaç yıl?</h3>
+<p>Kıdem tazminatı alacağı 5 yıllık zamanaşımına tabidir. İş sözleşmesinin sona erdiği tarihten itibaren hakkınızı aramanız gerekir.</p>
+<h3>Kıdem tazminatında giydirilmiş ücret ne demektir?</h3>
+<p>Düzenli ve sürekli yol, yemek, prim, ikramiye gibi ödemelerin de eklendiği brüt ücrettir. Hesap bu tutar üzerinden yapılır.</p>
+<h3>11 ay çalışan kıdem tazminatı alabilir mi?</h3>
+<p>Hayır. Kıdem tazminatı için aynı işverenin yanında en az 1 yıl çalışmış olmak gerekir.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.hesapkurdu.com/ihtiyac-kredisi/rehber/kidem-tazminati-nedir-nasil-alinir" target="_blank" rel="noopener noreferrer">Hesapkurdu – Kıdem tazminatı nedir, nasıl alınır?</a></li><li><a href="https://www.kariyer.net/ik-blog/?p=19437" target="_blank" rel="noopener noreferrer">Kariyer.net – Kıdem tazminatı alma şartları</a></li></ul>
+<p class="upd">Bu bölüm 7 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
+</div>
+</section>
 <section class="container other-tools">
 <h2 style="font-size:20px;font-weight:900;color:#084c41;margin-bottom:6px">Diğer Finansal Araçlar</h2>
 <p style="color:#66736f;font-size:14px;margin-bottom:16px">Kampio ile tüm finansal hesaplamalarınızı yapın.</p>
