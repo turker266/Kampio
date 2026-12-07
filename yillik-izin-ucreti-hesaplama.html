@@ -28,7 +28,7 @@
  "url": "https://www.kampio.com.tr/yillik-izin-ucreti-hesaplama.html",
  "description": "Yıllık izin gün sayısı ve kullanılmayan izin ücreti hesaplama.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-07",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -136,6 +136,22 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
 .page-tab:hover{background:#e7f5f1}
 .page-tab.active{background:#0f6b5b;color:white;border-color:#0f6b5b}
 .tz-one{display:grid;grid-template-columns:minmax(0,760px);gap:16px}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -164,6 +180,30 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Yıllık izin hakkı, işyerinde en az 1 yıl çalıştıktan sonra doğar. 1 yıldan az çalışanların yıllık izin hakkı henüz doğmamıştır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "İşten ayrılınca kullanılmayan izin yanar mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Kullanılmayan yıllık izin süreleri iş sözleşmesinin bittiği tarihteki ücret üzerinden ödenir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yıllık iznin içine hafta sonu girer mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Haftalık tatil günleri ve genel tatil günleri yıllık izin süresinden sayılmaz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yıllık izin birden fazla parçaya bölünebilir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet, tarafların anlaşmasıyla bölümler halinde kullanılabilir; ancak bölümlerden biri 10 günden az olamaz."
    }
   }
  ]
@@ -266,6 +306,39 @@ gtag('config', 'G-ECWKHQM6EG');
 </div>
 </section>
 
+<section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#16a34a"><small>1–5 yıl</small><b>14 gün</b><span>5. yıl dahil</span></div><div class="kp-stat" style="--c:#0f6b5b"><small>5–15 yıl</small><b>20 gün</b><span>5 yıldan fazla, 15 yıldan az</span></div><div class="kp-stat" style="--c:#f59e0b"><small>15 yıl ve üzeri</small><b>26 gün</b><span>Asgari süre</span></div><div class="kp-stat" style="--c:#2563eb"><small>18 yaş altı / 50 yaş üstü</small><b>En az 20 gün</b><span>Kıdemden bağımsız</span></div></div><div class="kp-chart"><h3>Kıdeme göre asgari yıllık izin süresi</h3><p class="cap">Özel sektör, 4857 sayılı İş Kanunu. Hafta tatilleri bu sürelere dahil değildir.</p><div class="kp-bar"><div class="nm">1–5 yıl</div><div class="tr"><div class="fl" style="width:53.8%;background:#16a34a"></div></div><div class="vl">14 gün</div></div><div class="kp-bar"><div class="nm">5–15 yıl</div><div class="tr"><div class="fl" style="width:76.9%;background:#0f6b5b"></div></div><div class="vl">20 gün</div></div><div class="kp-bar"><div class="nm">15 yıl +</div><div class="tr"><div class="fl" style="width:100.0%;background:#f59e0b"></div></div><div class="vl">26 gün</div></div></div>
+<div class="info-section">
+<h2>Kullanılmayan yıllık izin ücreti nasıl hesaplanır?</h2>
+<p>İş sözleşmesi sona erdiğinde kullanılmamış yıllık izinler yanmaz; ücrete dönüşür ve iş ilişkisinin bittiği tarihteki ücret üzerinden ödenir. Formül basit: <strong>kullanılmayan izin günü × günlük brüt ücret</strong>. Günlük ücret, aylık brüt ücretin 30'a bölünmesiyle bulunur.</p>
+<h3>Örnek hesap</h3>
+<ul>
+<li>Aylık brüt ücret 30.000 TL, günlük brüt ücret 1.000 TL.</li>
+<li>Kullanılmayan izin 10 gün ise 10 × 1.000 = <strong>10.000 TL brüt</strong>.</li>
+<li>14 günün tamamı kullanılmamışsa tutar 14.000 TL brüt olur.</li>
+</ul>
+<p>Ödemeden SGK, gelir vergisi ve damga vergisi gibi kesintiler yapılır; eline geçen net tutar bu yüzden daha düşüktür.</p>
+<h3>Süreleri etkileyen detaylar</h3>
+<ul>
+<li>18 yaşından küçük ve 50 yaşından büyük işçilere verilecek izin 20 günden az olamaz. Kıdemi 15 yılı geçerse 26 gün uygulanır.</li>
+<li>Yer altında çalışanların izin süresi 4 gün artırılır.</li>
+<li>Haftalık tatil günleri ve genel tatil günleri izin süresinden sayılmaz; yani 14 günlük izin, bu günler hariç 14 gün demektir.</li>
+<li>İzin, tarafların anlaşmasıyla bölümler halinde kullanılabilir; ancak bölümlerden biri 10 günden az olamaz.</li>
+</ul>
+<h3>İzin ücreti için zamanaşımı</h3>
+<p>Yıllık izin ücreti alacağı beş yıllık zamanaşımına tabidir. İşten ayrıldıysanız ve hakkınızı almadıysanız bu süreyi kaçırmayın.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>İşten ayrılınca kullanılmayan izin yanar mı?</h3>
+<p>Hayır. Kullanılmayan yıllık izin süreleri iş sözleşmesinin bittiği tarihteki ücret üzerinden ödenir.</p>
+<h3>Yıllık iznin içine hafta sonu girer mi?</h3>
+<p>Hayır. Haftalık tatil günleri ve genel tatil günleri yıllık izin süresinden sayılmaz.</p>
+<h3>Yıllık izin birden fazla parçaya bölünebilir mi?</h3>
+<p>Evet, tarafların anlaşmasıyla bölümler halinde kullanılabilir; ancak bölümlerden biri 10 günden az olamaz.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.alomaliye.com/2026/07/14/ozel-sektorde-yillik-ucretli-izin-rehberi/" target="_blank" rel="noopener noreferrer">Alomaliye – Özel sektörde yıllık ücretli izin rehberi</a></li><li><a href="https://www.turmob.org.tr/arsiv/mbs/pratikBilgiler/asgari_izin%20s%C3%BCreleri-2017.pdf" target="_blank" rel="noopener noreferrer">TÜRMOB – Asgari yıllık izin süreleri</a></li></ul>
+<p class="upd">Bu bölüm 7 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
+</div>
+</section>
 <section class="container other-tools">
 <h2 style="font-size:20px;font-weight:900;color:#084c41;margin-bottom:6px">Diğer Finansal Araçlar</h2>
 <p style="color:#66736f;font-size:14px;margin-bottom:16px">Kampio ile tüm finansal hesaplamalarınızı yapın.</p>
