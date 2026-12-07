@@ -134,6 +134,22 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
 @media (max-width: 768px) { .cond-list li { flex-direction:column; align-items:flex-start; } .cond-list li span { text-align:left; } }
 a.page-tab{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 .page-tab:hover{color:#084c41}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -143,7 +159,7 @@ a.page-tab{display:flex;align-items:center;justify-content:center;text-align:cen
  "url": "https://www.kampio.com.tr/emeklilik-hesaplama.html",
  "description": "Ne zaman emekli olurum? Doğum tarihiniz, sigorta başlangıcınız ve prim gününüzle SSK (4A) emeklilik tarihinizi ve eksik şartlarınızı hesaplayın.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-07",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -169,6 +185,30 @@ a.page-tab{display:flex;align-items:center;justify-content:center;text-align:cen
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Evet, askerlik sürenizi SGK'ya borçlanarak prim gününüze ekleyebilirsiniz. Bu hem prim gün sayınızı artırır hem de emeklilik tarihini öne çekebilir. Başvuru için en yakın SGK şubesine gitmeniz gerekir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Emeklilik yaşı hangi tarihe göre belirlenir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "İlk sigorta giriş tarihinize göre belirlenir. 8 Eylül 1999 öncesinde yaş şartı aranmaz; 9 Eylül 1999 ile 30 Nisan 2008 arasında kadın 58, erkek 60 yaş ve 7.000 gün; 1 Mayıs 2008 ve sonrasında 7.200 gün prim aranır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Prim günü tamam ama yaşım gelmedi, emekli olur muyum?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Prim günü ve yaş şartı birlikte aranır. Yalnızca EYT kapsamındakilerde (8 Eylül 1999 öncesi) yaş şartı yoktur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kesin emeklilik tarihimi nereden öğrenirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "e-Devlet'teki \"Ne Zaman Emekli Olurum?\" hizmetinden veya SGK şubesinden öğrenebilirsiniz."
    }
   }
  ]
@@ -262,6 +302,32 @@ gtag('config', 'G-ECWKHQM6EG');
 <p>SSK (4A) için 1 Mayıs 2008 ve sonrası ilk defa sigortalı olanlarda <strong>7.200 prim günü</strong> ve kadınlarda 58, erkeklerde 60 yaş şartı aranır; yaş şartı 2036'dan itibaren kademeli olarak yükselecektir. 8 Eylül 1999'dan önce sigortalı olanlar (EYT) yaş şartı olmadan, giriş tarihine göre 5.000-5.975 gün prim ile emekli olabilir. Ayrıntılı şartlar yukarıdaki tabloda.</p>
 <h3>Askerlik borçlanması prim gününü artırır mı?</h3>
 <p>Evet, askerlik sürenizi SGK'ya borçlanarak prim gününüze ekleyebilirsiniz. Bu hem prim gün sayınızı artırır hem de emeklilik tarihini öne çekebilir. Başvuru için en yakın SGK şubesine gitmeniz gerekir.</p>
+</div>
+</section>
+<section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#16a34a"><small>1999 öncesi</small><b>Yaş aranmaz</b><span>5.000–5.975 gün prim</span></div><div class="kp-stat" style="--c:#0f6b5b"><small>1999–2008</small><b>58 / 60 yaş</b><span>7.000 gün prim</span></div><div class="kp-stat" style="--c:#f59e0b"><small>2008 sonrası</small><b>58 / 60 yaş</b><span>7.200 gün prim, 2036'dan sonra kademeli</span></div><div class="kp-stat" style="--c:#2563eb"><small>Kısmi emeklilik</small><b>4.500 gün</b><span>25 yıl sigortalılık (1999–2008 girişliler)</span></div></div><div class="kp-chart"><h3>Sigorta başlangıcına göre aranan prim günü (4A)</h3><p class="cap">Yukarıdaki tabloyla aynı bilgiler, karşılaştırmak için görselleştirildi.</p><div class="kp-bar"><div class="nm">1999 öncesi (üst)</div><div class="tr"><div class="fl" style="width:83.0%;background:#16a34a"></div></div><div class="vl">5.975 gün</div></div><div class="kp-bar"><div class="nm">1999–2008</div><div class="tr"><div class="fl" style="width:97.2%;background:#0f6b5b"></div></div><div class="vl">7.000 gün</div></div><div class="kp-bar"><div class="nm">2008 sonrası</div><div class="tr"><div class="fl" style="width:100.0%;background:#f59e0b"></div></div><div class="vl">7.200 gün</div></div></div>
+<div class="info-section">
+<h2>Prim gününüz ne zaman tamamlanır?</h2>
+<p>Her ay çalışıyorsanız yılda 360 prim günü işler. Prim günü şartı ile yaş şartı birlikte aranır; ikisi de tamamlanınca emekli olursunuz.</p>
+<ul>
+<li><strong>Örnek:</strong> 2010'da işe girip her yıl 360 gün prim ödeyen biri 7.200 günü 20 yıl sonra, yani 2030'da tamamlar.</li>
+<li>Prim günü tamam olsa bile yaş şartı sağlanmamışsa emeklilik hakkı doğmaz; ikisini ayrı ayrı kontrol edin.</li>
+<li>Kesintili çalışıyorsanız yılda 360 günden az prim işler, süre uzar. Hesaplayıcıda "yılda ödenen prim günü" alanını buna göre düşürün.</li>
+</ul>
+<h3>Kısmi emeklilik kimler için?</h3>
+<p>8 Eylül 1999 ile 30 Nisan 2008 arasında ilk kez sigortalı olanlar, 25 yıldır sigortalı olup en az 4.500 prim günü doldurdukları durumda da yaş şartını sağlayınca emekli olabilir. Bu yol daha erken olabilir ama bağlanan aylık daha düşük olur. Karar vermeden önce emekli maaşı tahmini için <a href="/emekli-maasi-hesaplama.html">emekli maaşı hesaplayıcımızı</a> deneyin.</p>
+<h3>Hangi sigortalılar için geçerli?</h3>
+<p>Bu sayfa 4A (SSK) sigortalıları içindir. Bağ-Kur (4B) ve memur (4C) için şartlar farklıdır; özellikle prim günü şartları daha yüksek olabilir.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>Emeklilik yaşı hangi tarihe göre belirlenir?</h3>
+<p>İlk sigorta giriş tarihinize göre belirlenir. 8 Eylül 1999 öncesinde yaş şartı aranmaz; 9 Eylül 1999 ile 30 Nisan 2008 arasında kadın 58, erkek 60 yaş ve 7.000 gün; 1 Mayıs 2008 ve sonrasında 7.200 gün prim aranır.</p>
+<h3>Prim günü tamam ama yaşım gelmedi, emekli olur muyum?</h3>
+<p>Hayır. Prim günü ve yaş şartı birlikte aranır. Yalnızca EYT kapsamındakilerde (8 Eylül 1999 öncesi) yaş şartı yoktur.</p>
+<h3>Kesin emeklilik tarihimi nereden öğrenirim?</h3>
+<p>e-Devlet'teki "Ne Zaman Emekli Olurum?" hizmetinden veya SGK şubesinden öğrenebilirsiniz.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.milligazete.com.tr/ssk-4a-emeklilik-tablosu-2026-sigorta-giris-tarihine-gore-kadin-ve-erkekler-kac-yasinda" target="_blank" rel="noopener noreferrer">Milli Gazete – SSK 4A emeklilik tablosu 2026</a></li><li><a href="https://www.kazimceylan.av.tr/emeklilik-yasi-hesaplama" target="_blank" rel="noopener noreferrer">Av. Kazım Ceylan – Emeklilik yaşı hesaplama</a></li></ul>
+<p class="upd">Bu bölüm 7 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
 </div>
 </section>
 <section class="container" style="padding-bottom:60px">

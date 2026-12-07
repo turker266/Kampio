@@ -134,6 +134,22 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
 @media (max-width: 768px) { .cond-list li { flex-direction:column; align-items:flex-start; } .cond-list li span { text-align:left; } }
 a.page-tab{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
 .page-tab:hover{color:#084c41}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -143,7 +159,7 @@ a.page-tab{display:flex;align-items:center;justify-content:center;text-align:cen
  "url": "https://www.kampio.com.tr/emekli-maasi-hesaplama.html",
  "description": "Emekli maaşım ne kadar olur? Prim gün sayınız ve ortalama kazancınızla 2008 sonrası sigortalılar için tahmini emekli aylığını hesaplayın.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-07",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -169,6 +185,30 @@ a.page-tab{display:flex;align-items:center;justify-content:center;text-align:cen
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "SSK (4A) emeklileri için her ayın 17-26'sı, Bağ-Kur (4B) emeklileri için 25-28'i, Emekli Sandığı (4C) emeklileri için ise ay başı ile 5'i arasında ödeme yapılmaktadır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Taban aylık nedir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hesaplanan emekli aylığı en düşük aylığın altında kalırsa fark tamamlanır. Bu sayfadaki hesaplayıcıda en düşük emekli aylığı Temmuz–Aralık 2026 için 23.552 TL olarak alınmıştır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Emekli aylıkları yılda kaç kez artar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Emekli aylıkları yılda iki kez, Ocak ve Temmuz aylarında enflasyon farkı oranında güncellenir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Aylık bağlama oranı en fazla yüzde kaç olabilir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Her 360 prim günü için oran %2 artar ve en fazla %90 olabilir."
    }
   }
  ]
@@ -260,6 +300,33 @@ gtag('config', 'G-ECWKHQM6EG');
 <p>2008 sonrası dönem için: <strong>Ortalama Aylık Kazanç × Aylık Bağlama Oranı</strong> formülü kullanılır. Aylık bağlama oranı her 360 prim günü için %2 artar ve en fazla %90 olabilir. 7.200 gün prim ödeyenin oranı %40, 9.000 günde %50 olur. Ortalama kazanç, her yılın prime esas kazancının güncelleme katsayılarıyla bugüne taşınıp toplam prim gününe bölünmesiyle bulunur. Hesaplanan aylık en düşük aylık olan 23.552 TL'nin (Temmuz–Aralık 2026) altında kalırsa fark tamamlanır.</p>
 <h3>Emekli maaşı ne zaman yatar?</h3>
 <p>SSK (4A) emeklileri için her ayın <strong>17-26'sı</strong>, Bağ-Kur (4B) emeklileri için <strong>25-28'i</strong>, Emekli Sandığı (4C) emeklileri için ise <strong>ay başı ile 5'i</strong> arasında ödeme yapılmaktadır.</p>
+</div>
+</section>
+<section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#0f6b5b"><small>Formül</small><b>Kazanç × oran</b><span>Ortalama aylık kazanç × ABO</span></div><div class="kp-stat" style="--c:#16a34a"><small>Oran artışı</small><b>%2 / 360 gün</b><span>En fazla %90</span></div><div class="kp-stat" style="--c:#f59e0b"><small>Taban aylık</small><b>23.552 TL</b><span>Temmuz–Aralık 2026</span></div><div class="kp-stat" style="--c:#2563eb"><small>Güncelleme</small><b>Yılda 2 kez</b><span>Enflasyon farkı kadar</span></div></div><div class="kp-chart"><h3>Prim gün sayısına göre aylık bağlama oranı</h3><p class="cap">Her 360 prim günü için oran %2 artar. Daha fazla prim günü, aynı kazançla daha yüksek aylık demektir.</p><div class="kp-bar"><div class="nm">7.200 gün</div><div class="tr"><div class="fl" style="width:66.7%;background:#16a34a"></div></div><div class="vl">%40</div></div><div class="kp-bar"><div class="nm">9.000 gün</div><div class="tr"><div class="fl" style="width:83.3%;background:#0f6b5b"></div></div><div class="vl">%50</div></div><div class="kp-bar"><div class="nm">10.800 gün</div><div class="tr"><div class="fl" style="width:100.0%;background:#f59e0b"></div></div><div class="vl">%60</div></div></div>
+<div class="info-section">
+<h2>Emekli maaşı hesabında iki örnek</h2>
+<p>Hesabın özü: <strong>ortalama aylık kazanç × aylık bağlama oranı</strong>. Aşağıdaki iki örnek mantığı göstermek için sadeleştirilmiştir; gerçek aylığınız yıllara göre güncellenen kazançlarınıza bağlıdır.</p>
+<ul>
+<li><strong>Örnek 1:</strong> Ortalama aylık kazanç 40.000 TL, prim günü 7.200. Oran %40 olduğundan 40.000 × 0,40 = 16.000 TL çıkar. Bu tutar taban aylığın (23.552 TL) altında kaldığı için fark tamamlanır ve 23.552 TL ödenir.</li>
+<li><strong>Örnek 2:</strong> Ortalama aylık kazanç 60.000 TL, prim günü 9.000. Oran %50 olduğundan 60.000 × 0,50 = 30.000 TL çıkar. Taban aylığın üstünde olduğu için tamamlama yapılmaz.</li>
+</ul>
+<h3>Çalışma hayatı üç döneme bölünüyor</h3>
+<p>SGK emekli aylığını hesaplarken sigortalılık süresini üç döneme ayırır: 1999 öncesi, 1999–2008 arası ve 2008 sonrası. Her dönemin kendi kuralı ve aylık bağlama oranı vardır; 2008 sonrası dönemde oran en düşüktür. Bu yüzden aynı prim gününü dolduran iki kişinin aylığı, çalışma yıllarına göre farklı çıkabilir.</p>
+<h3>Taban aylık kök maaşı artırmaz</h3>
+<p>Kök aylığınız taban aylığın altında kalırsa devlet farkı ayrıca tamamlar. Bu tamamlama kök maaşınızı yükseltmez; kök maaş yine hesaplanan tutar olarak kalır. Ödeme, en düşük aylık tutarı değiştikçe güncellenir.</p>
+<h3>Emekli olma zamanı aylığı etkiler</h3>
+<p>Kazançlar, güncelleme katsayılarıyla bugüne taşınır. Bu katsayılar yıldan yıla değiştiği için aylık bağlanma tarihi hesaba yansır. Kesin tutar için e-Devlet'ten veya SGK şubesinden hesap isteyin.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>Taban aylık nedir?</h3>
+<p>Hesaplanan emekli aylığı en düşük aylığın altında kalırsa fark tamamlanır. Bu sayfadaki hesaplayıcıda en düşük emekli aylığı Temmuz–Aralık 2026 için 23.552 TL olarak alınmıştır.</p>
+<h3>Emekli aylıkları yılda kaç kez artar?</h3>
+<p>Emekli aylıkları yılda iki kez, Ocak ve Temmuz aylarında enflasyon farkı oranında güncellenir.</p>
+<h3>Aylık bağlama oranı en fazla yüzde kaç olabilir?</h3>
+<p>Her 360 prim günü için oran %2 artar ve en fazla %90 olabilir.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.kariyer.net/ik-blog/?p=18984" target="_blank" rel="noopener noreferrer">Kariyer.net – 2026 emeklilik maaşı hesaplama rehberi</a></li><li><a href="https://uzmanpara.milliyet.com.tr/haber-detay/yazarlar/emekli-ayliklari-nasil-yukseltilir/138695/" target="_blank" rel="noopener noreferrer">Uzmanpara – Emekli aylıkları nasıl yükseltilir</a></li></ul>
+<p class="upd">Bu bölüm 7 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
 </div>
 </section>
 <section class="container" style="padding-bottom:60px">
