@@ -28,7 +28,7 @@
  "url": "https://www.kampio.com.tr/maas.html",
  "description": "Brütten nete ve netten brüte maaş hesaplama, 2026 güncel vergi ve SGK parametreleriyle.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-11-22",
+ "dateModified": "2026-12-09",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -136,6 +136,22 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
 .page-tab:hover{background:#e7f5f1}
 .page-tab.active{background:#0f6b5b;color:white;border-color:#0f6b5b}
 .tz-one{display:grid;grid-template-columns:minmax(0,760px);gap:16px}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -164,6 +180,38 @@ footer { border-top: 1px solid #dbe8e4; padding: 28px 0; background: white; }
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ücret gelirlerinde 2026 tarifesi: 190.000 TL'ye kadar %15, 190.000–400.000 TL arası %20, 400.000–1.500.000 TL arası %27, 1.500.000–5.300.000 TL arası %35, 5.300.000 TL üzeri %40."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Brüt asgari ücretten hangi kesintiler yapılır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SGK işçi primi (%14, 4.624,20 TL) ve işsizlik sigortası işçi payı (%1, 330,30 TL) kesilir. Asgari ücrete isabet eden gelir vergisi ve damga vergisi istisna olduğundan bu kalemler sıfırdır ve net asgari ücret 28.075,50 TL olur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Brüt maaş arttıkça net maaş neden aynı oranda artmaz?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gelir vergisi dilimli bir tarifedir. Maaş yükseldikçe daha üst vergi dilimine girilir ve brütün daha büyük bir kısmı vergiye gider. Örneğin 100.000 TL brütte net oranı yaklaşık %69,5, 50.000 TL brütte yaklaşık %77,7 olur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Asgari ücretin işverene maliyeti ne kadardır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Prim indirimi uygulanmadığında 33.030 TL brüt asgari ücret için işverene toplam maliyet 40.874,63 TL'dir: 33.030 TL maaş, 7.184,03 TL SGK işveren payı ve 660,60 TL işveren işsizlik sigortası primi. Prim indirimi uygulanan işyerlerinde maliyet daha düşük olur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hesaplayıcının sonucu bordromla aynı çıkmayabilir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Araç, maaşın yıl boyunca aynı kaldığını ve vergi matrahının yıl başında sıfır olduğunu varsayar. Yıl içindeki zam, prim, ikramiye ve dilim değişimleri bordronuzu farklılaştırabilir. Kesin tutar için İK veya muhasebe biriminize danışın."
    }
   }
  ]
@@ -334,6 +382,34 @@ gtag('config', 'G-ECWKHQM6EG');
 </div>
 </section>
 
+<section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#0f6b5b"><small>Brüt asgari ücret</small><b>33.030 TL</b><span>2026 yılı için geçerli</span></div><div class="kp-stat" style="--c:#16a34a"><small>Net asgari ücret</small><b>28.075,50 TL</b><span>SGK ve işsizlik kesintisi sonrası</span></div><div class="kp-stat" style="--c:#f59e0b"><small>İşçi kesintisi</small><b>%15</b><span>SGK %14 + işsizlik %1</span></div><div class="kp-stat" style="--c:#dc2626"><small>İşverene maliyet</small><b>40.874,63 TL</b><span>Prim indirimi uygulanmadan</span></div></div><div class="kp-chart"><h3>Brüt maaş arttıkça nete geçen oran düşer</h3><p class="cap">Çubuklar nete geçen oranı gösterir. Aynı hesaplayıcının mantığıyla, maaşın her ay aynı kaldığı varsayımıyla örnek brüt tutarlar. Gelir vergisi dilimleri yüzünden net oranı düşer.</p><div class="kp-bar"><div class="nm">33.030 TL brüt</div><div class="tr"><div class="fl" style="width:100.0%;background:#16a34a"></div></div><div class="vl">%85,0 net</div></div><div class="kp-bar"><div class="nm">40.000 TL brüt</div><div class="tr"><div class="fl" style="width:96.2%;background:#0f6b5b"></div></div><div class="vl">%81,8 net</div></div><div class="kp-bar"><div class="nm">50.000 TL brüt</div><div class="tr"><div class="fl" style="width:91.4%;background:#0f6b5b"></div></div><div class="vl">%77,7 net</div></div><div class="kp-bar"><div class="nm">75.000 TL brüt</div><div class="tr"><div class="fl" style="width:85.0%;background:#f59e0b"></div></div><div class="vl">%72,2 net</div></div><div class="kp-bar"><div class="nm">100.000 TL brüt</div><div class="tr"><div class="fl" style="width:81.8%;background:#dc2626"></div></div><div class="vl">%69,5 net</div></div></div>
+<div class="info-section">
+<h2>Brütten nete hesapta bilinmesi gerekenler</h2>
+<p>Aynı brüt maaş farklı kişilerde ve farklı aylarda farklı net tutar verebilir. Nedenlerini aşağıdaki başlıklarda topladık.</p>
+<h3>1. Asgari ücret kadar kısım vergiden muaf</h3>
+<p>Çalışma Bakanlığı'nın ve Gelir İdaresi'nin yayımladığı hesaba göre brüt 33.030 TL olan 2026 asgari ücretten sadece SGK primi (4.624,20 TL) ve işsizlik sigortası primi (330,30 TL) kesilir. Gelir vergisi ve damga vergisi kesintisi sıfırdır, net tutar 28.075,50 TL olur. Daha yüksek maaşlarda bu istisna, asgari ücrete denk gelen kısım kadar vergi indirimi olarak yansır. Bu yüzden grafikte 33.030 TL brütün net oranı %85, 100.000 TL brütün oranı ise yaklaşık %69,5.</p>
+<h3>2. Gelir vergisi yıl içinde dilim dilim artar</h3>
+<p>Gelir vergisi kümülatif matrah üzerinden hesaplanır. Yıl başında düşük dilimde olan maaş, yıl ilerledikçe üst dilime geçer ve aynı brüt maaşın neti düşer. Hesaplayıcı yıl başı (Ocak) ve maaşın her ay aynı kalacağı varsayımıyla çalışır; bordronuz için İK veya muhasebe biriminizin hesabı esastır.</p>
+<h3>3. İşverene maliyet brüt maaştan yüksektir</h3>
+<p>İşveren brüt ücretin üstüne SGK işveren payı (prim indirimi uygulanmadığında %21,75) ve işsizlik sigortası işveren payı (%2) öder. Brüt asgari ücrette bu, 33.030 TL maaş için 40.874,63 TL toplam maliyete denk gelir. Prim indirimi uygulanan işyerlerinde maliyet daha düşüktür.</p>
+<h3>4. Netten brüte giderken hedef net tutarı tutturun</h3>
+<p>İş teklifinde net maaş konuşuluyorsa "netten brüte" hesabını kullanın. Aynı net tutar için gereken brüt maaş, gelir vergisi dilimine bağlı olarak değişir. Teklifin brüt mü net mi olduğunu yazılı olarak teyit etmek en güvenli yoldur.</p>
+<p>Maaşınızla ne kadar kredi çekebileceğinizi görmek için <a href="/ne-kadar-kredi-cekebilirim.html">kredi hesaplama aracına</a>, maaş haczi sınırları için <a href="/maas-haczi-orani-kesinti-siniri-2026.html">maaş haczi yazımıza</a> bakabilirsiniz.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>Brüt asgari ücretten hangi kesintiler yapılır?</h3>
+<p>SGK işçi primi (%14, 4.624,20 TL) ve işsizlik sigortası işçi payı (%1, 330,30 TL) kesilir. Asgari ücrete isabet eden gelir vergisi ve damga vergisi istisna olduğundan bu kalemler sıfırdır ve net asgari ücret 28.075,50 TL olur.</p>
+<h3>Brüt maaş arttıkça net maaş neden aynı oranda artmaz?</h3>
+<p>Gelir vergisi dilimli bir tarifedir. Maaş yükseldikçe daha üst vergi dilimine girilir ve brütün daha büyük bir kısmı vergiye gider. Örneğin 100.000 TL brütte net oranı yaklaşık %69,5, 50.000 TL brütte yaklaşık %77,7 olur.</p>
+<h3>Asgari ücretin işverene maliyeti ne kadardır?</h3>
+<p>Prim indirimi uygulanmadığında 33.030 TL brüt asgari ücret için işverene toplam maliyet 40.874,63 TL'dir: 33.030 TL maaş, 7.184,03 TL SGK işveren payı ve 660,60 TL işveren işsizlik sigortası primi. Prim indirimi uygulanan işyerlerinde maliyet daha düşük olur.</p>
+<h3>Hesaplayıcının sonucu bordromla aynı çıkmayabilir mi?</h3>
+<p>Evet. Araç, maaşın yıl boyunca aynı kaldığını ve vergi matrahının yıl başında sıfır olduğunu varsayar. Yıl içindeki zam, prim, ikramiye ve dilim değişimleri bordronuzu farklılaştırabilir. Kesin tutar için İK veya muhasebe biriminize danışın.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.csgb.gov.tr/Media/gm2fekds/asgari-%C3%BCcret-2026.pdf" target="_blank" rel="noopener noreferrer">Çalışma ve Sosyal Güvenlik Bakanlığı: 2026 asgari ücret hesabı ve işverene maliyet</a></li><li><a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2FAsgariUcrettenYapilanKesintiler.pdf" target="_blank" rel="noopener noreferrer">Gelir İdaresi Başkanlığı: Asgari ücretten yapılan kesintiler</a></li><li><a href="https://intvrg.gib.gov.tr/hazirbeyan/assets/pdf/DUYURU_UNIVERSAL_2026_2026_Ucret_Geliri.pdf" target="_blank" rel="noopener noreferrer">Gelir İdaresi Başkanlığı: Ücret geliri vergi rehberi</a></li></ul>
+<p class="upd">Bu bölüm 9 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
+</div>
+</section>
 <section class="container other-tools">
 <h2 style="font-size:20px;font-weight:900;color:#084c41;margin-bottom:6px">Diğer Finansal Araçlar</h2>
 <p style="color:#66736f;font-size:14px;margin-bottom:16px">Kampio ile tüm finansal hesaplamalarınızı yapın.</p>
