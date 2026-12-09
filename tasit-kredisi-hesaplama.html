@@ -123,6 +123,22 @@
     }
     a.page-tab{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
   .page-tab:hover{color:#084c41}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -176,6 +192,38 @@
     "@type": "Answer",
     "text": "Hayır. Tablodaki oranlar belirli bir örnek senaryoya (200.000 TL, 48 ay) göre bankaların duyurduğu oranlardır. Sıfır veya ikinci el araç, kredi tutarı, vade ve kredi notuna göre bankanın size sunacağı oran farklı olabilir; başvurmadan önce bankadan güncel teklif alın."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "İkinci el araç kredisinde kasko değeri neden önemli?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "İkinci el araçlarda kredi tutarı ve vade, aracın fiyatına değil güncel kasko değerine göre belirlenir. Kasko değeri 400.000 TL ve altındaysa %70 kredi ve 48 ay vade mümkündür; değer yükseldikçe oran ve vade düşer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kasko değeri 2 milyon TL üzerindeki ikinci el araca kredi çıkar mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mevcut sınırlara göre çıkmaz. Kasko değeri 2.000.000 TL üzerindeki ikinci el araçlarda taşıt kredisi kullandırılmaz, aracı peşin almanız gerekir. Sınırlar BDDK kararıyla değişebilir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "600.000 TL kasko değerli araçta ne kadar peşinat gerekir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bu aralıkta azami kredi oranı %60 olduğu için kredi en fazla 360.000 TL olur ve en az 240.000 TL peşinat gerekir. Vade en fazla 36 aydır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "İkinci el araç kredisinde araç yaşı sınırı var mı?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bankalar araç yaşına sınır koyabilir. Örneğin İş Bankası ikinci el taşıt kredisinde araç yaşının en fazla 10 olmasını ve vade ile araç yaşı toplamının banka kriterlerine göre değerlendirilmesini şart koşuyor. Diğer bankaların kuralları farklı olabilir."
+   }
   }
  ]
 }
@@ -188,7 +236,7 @@
  "url": "https://www.kampio.com.tr/tasit-kredisi-hesaplama.html",
  "description": "Sıfır araç kredisi hesaplama ve taşıt kredisi hesaplama 2026: aylık taksit, toplam faiz ve geri ödeme. Ziraat, ING, Garanti BBVA, Vakıf Katılım, Kuveyt Türk, Akbank, İş Bankası ve TEB faiz oranları.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-12-04",
+ "dateModified": "2026-12-09",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -316,7 +364,35 @@
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:60px">
+  <section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#16a34a"><small>400.000 TL ve altı</small><b>%70 · 48 ay</b><span>Azami kredi oranı ve vade</span></div><div class="kp-stat" style="--c:#0f6b5b"><small>400.001 – 800.000 TL</small><b>%60 · 36 ay</b><span>Azami kredi oranı ve vade</span></div><div class="kp-stat" style="--c:#f59e0b"><small>800.001 – 1.200.000 TL</small><b>%50 · 24 ay</b><span>Azami kredi oranı ve vade</span></div><div class="kp-stat" style="--c:#dc2626"><small>1.200.001 – 2.000.000 TL</small><b>%40 · 12 ay</b><span>Azami kredi oranı ve vade</span></div></div><div class="kp-chart"><h3>İkinci el araçta en az peşinat oranı</h3><p class="cap">Aracın kasko değerine göre. Kasko değeri 2.000.000 TL üzerindeyse kredi kullandırılmaz, yani peşinat %100 olur.</p><div class="kp-bar"><div class="nm">400 bin TL ve altı</div><div class="tr"><div class="fl" style="width:50.0%;background:#16a34a"></div></div><div class="vl">%30</div></div><div class="kp-bar"><div class="nm">400–800 bin TL</div><div class="tr"><div class="fl" style="width:66.7%;background:#0f6b5b"></div></div><div class="vl">%40</div></div><div class="kp-bar"><div class="nm">800 bin–1,2 mn TL</div><div class="tr"><div class="fl" style="width:83.3%;background:#f59e0b"></div></div><div class="vl">%50</div></div><div class="kp-bar"><div class="nm">1,2–2 mn TL</div><div class="tr"><div class="fl" style="width:100.0%;background:#dc2626"></div></div><div class="vl">%60</div></div></div>
+<div class="info-section">
+<h2>Taşıt kredisi çekmeden önce bilinmesi gerekenler</h2>
+<p>Taşıt kredisinde ihtiyaç kredisinden farklı olarak aracın değerine bağlı sınırlar vardır. Önce bu sınırları bilmek, ne kadar peşinat hazırlamanız gerektiğini ve taksidin kaç ayda biteceğini baştan görmenizi sağlar.</p>
+<h3>1. İkinci elde esas alınan değer kasko değeridir</h3>
+<p>Sıfır araçta kredi hesabı aracın nihai fatura değerine göre yapılır. İkinci el araçta ise aracın piyasa fiyatı ne olursa olsun belirleyici olan güncel kasko değeridir. BDDK'nın 6 Mart 2025 tarihli ve 11158 sayılı kararıyla şekillenen ikinci el sınırları yukarıdaki kutularda. Sınırlar BDDK kararıyla değişebilir, başvurmadan önce bankanızdan teyit edin.</p>
+<h3>2. Peşinatı baştan hesaplayın</h3>
+<p>Örnek: Kasko değeri 600.000 TL olan ikinci el bir araçta azami kredi oranı %60, vade 36 aydır. Alabileceğiniz en yüksek kredi 360.000 TL, hazırlamanız gereken en az peşinat 240.000 TL olur. Aylık %3 faiz ve %15 KKDF + %15 BSMV (etkin yaklaşık %3,9) varsayımıyla aylık taksit yaklaşık 18.776 TL, toplam geri ödeme yaklaşık 675.953 TL çıkar. Bu oran örnektir, bankanın teklifi farklı olabilir.</p>
+<h3>3. Araç yaşı ve vade birlikte değerlendirilir</h3>
+<p>Bankalar ikinci el araç kredisinde araç yaşına da sınır koyar. Örneğin İş Bankası ikinci el taşıt kredisi başvurularında aracın yaşının en fazla 10 olabileceğini, kredi vadesi ile araç yaşının toplamının ise banka kriterlerine göre değerlendirildiğini belirtiyor. Yaşlı bir araçta istediğiniz vadeyi alamayabilirsiniz.</p>
+<h3>4. Elektrikli araçlar için ayrı sınırlar var</h3>
+<p>Elektrikli araçların kredi oranı ve vade sınırları BDDK'da ayrı düzenlenir ve içten yanmalı araçlardan farklıdır. Elektrikli araç düşünüyorsanız bankadan güncel şartları öğrenin.</p>
+<p>Taksiti hesaplamak için yukarıdaki aracı kullanın. Krediyi erken kapatmayı düşünüyorsanız <a href="/kredi-erken-kapama-hesaplama.html">erken kapama aracına</a>, ihtiyaç kredisiyle karşılaştırmak için <a href="/ihtiyac-kredisi-hesaplama.html">ihtiyaç kredisi sayfasına</a> bakabilirsiniz.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>İkinci el araç kredisinde kasko değeri neden önemli?</h3>
+<p>İkinci el araçlarda kredi tutarı ve vade, aracın fiyatına değil güncel kasko değerine göre belirlenir. Kasko değeri 400.000 TL ve altındaysa %70 kredi ve 48 ay vade mümkündür; değer yükseldikçe oran ve vade düşer.</p>
+<h3>Kasko değeri 2 milyon TL üzerindeki ikinci el araca kredi çıkar mı?</h3>
+<p>Mevcut sınırlara göre çıkmaz. Kasko değeri 2.000.000 TL üzerindeki ikinci el araçlarda taşıt kredisi kullandırılmaz, aracı peşin almanız gerekir. Sınırlar BDDK kararıyla değişebilir.</p>
+<h3>600.000 TL kasko değerli araçta ne kadar peşinat gerekir?</h3>
+<p>Bu aralıkta azami kredi oranı %60 olduğu için kredi en fazla 360.000 TL olur ve en az 240.000 TL peşinat gerekir. Vade en fazla 36 aydır.</p>
+<h3>İkinci el araç kredisinde araç yaşı sınırı var mı?</h3>
+<p>Bankalar araç yaşına sınır koyabilir. Örneğin İş Bankası ikinci el taşıt kredisinde araç yaşının en fazla 10 olmasını ve vade ile araç yaşı toplamının banka kriterlerine göre değerlendirilmesini şart koşuyor. Diğer bankaların kuralları farklı olabilir.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.hesapkurdu.com/tasit-kredisi/rehber/ikinci-el-tasit-kredisi-maksimum-vade-ve-tutar-siniri" target="_blank" rel="noopener noreferrer">Hesapkurdu: İkinci el taşıt kredisinde maksimum vade ve tutar sınırı</a></li><li><a href="https://hesap.com/hesap-defteri/tasit-kredisi-vade-siniri-ve-pesinat-oranlari" target="_blank" rel="noopener noreferrer">Hesap.com: Taşıt kredisi vade sınırı ve peşinat oranları</a></li><li><a href="https://www.isbank.com.tr/TR/bireysel/krediler/tasit-kredisi/Sayfalar/tasit-kredisi.aspx" target="_blank" rel="noopener noreferrer">İş Bankası: Taşıt kredisi</a></li></ul>
+<p class="upd">Bu bölüm 9 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
+</div>
+</section>
+<section class="container" style="padding-bottom:60px">
     <h2 style="font-size:20px;font-weight:900;color:#084c41;margin-bottom:6px">Diğer Finansal Araçlar</h2>
     <p style="color:#66736f;font-size:14px;margin-bottom:16px">Kampio ile tüm finansal hesaplamalarınızı yapın.</p>
     <div class="tools-grid">
