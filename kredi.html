@@ -123,6 +123,22 @@
     }
     a.page-tab{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
   .page-tab:hover{color:#084c41}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -168,6 +184,38 @@
     "@type": "Answer",
     "text": "İhtiyaç ve taşıt kredilerinde erken ödeme yapıldığında kalan vadenin faizi silinir, sadece anapara ödenir. Konut kredisinde ise erken ödeme cezası uygulanabilir, bu yüzden sözleşme şartlarını kontrol etmek önemlidir."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Konut kredisinde peşinat oranı neye göre belirlenir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "BDDK kararına göre azami kredi oranı konutun değerine ve Enerji Kimlik Belgesi'ndeki enerji sınıfına bağlıdır. Değeri 5 milyon TL'ye kadar olan konutlarda A-B sınıfı için %90, C sınıfı için %80, diğer sınıflar için %70 kredi kullanılabilir; peşinat da buna göre %10, %20 veya %30 olur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Enerji sınıfı konut kredisini nasıl etkiler?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Enerji sınıfı düştükçe kullanılabilecek azami kredi oranı düşer. Örneğin değeri 5 milyon TL'ye kadar olan konutta A-B sınıfında %90, C sınıfında %80, diğer sınıflarda %70 kredi verilir. Enerji sınıfı Enerji Kimlik Belgesi'nden belirlenir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "3 milyon TL değerli konutta ne kadar kredi çıkar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Konut A-B sınıfındaysa en fazla 2.700.000 TL (%90), C sınıfındaysa 2.400.000 TL (%80), diğer sınıflardaysa 2.100.000 TL (%70) kredi çıkabilir. Bankanın kendi değerlemesi ve kredi notunuz da onay tutarını etkiler."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Konut kredisi oranları değişir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. BDDK bu oranları kararlarla güncelleyebilir. Başvurmadan önce bankanızdan güncel kredi/değer oranını sorun."
+   }
   }
  ]
 }
@@ -180,7 +228,7 @@
  "url": "https://www.kampio.com.tr/kredi.html",
  "description": "Konut kredisi hesaplama 2026: aylık taksit, toplam faiz ve geri ödeme. Ziraat, Akbank, QNB, Halkbank, Kuveyt Türk, Vakıf Katılım ve Garanti BBVA faiz oranları karşılaştırması.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-12-04",
+ "dateModified": "2026-12-09",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -310,7 +358,34 @@
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:60px">
+  <section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#16a34a"><small>5 milyon TL'ye kadar</small><b>%90</b><span>A-B enerji sınıfında azami kredi oranı</span></div><div class="kp-stat" style="--c:#0f6b5b"><small>5 – 7 milyon TL</small><b>%80</b><span>A-B enerji sınıfında</span></div><div class="kp-stat" style="--c:#f59e0b"><small>7 – 10 milyon TL</small><b>%70</b><span>A-B enerji sınıfında</span></div><div class="kp-stat" style="--c:#dc2626"><small>20 milyon TL üzeri</small><b>%40</b><span>A-B enerji sınıfında</span></div></div><div class="kp-chart"><h3>Konut değeri arttıkça kredi oranı düşer (A-B enerji sınıfı)</h3><p class="cap">Azami kredi/değer oranı. Enerji sınıfı C veya daha düşükse oranlar kademe kademe azalır.</p><div class="kp-bar"><div class="nm">5 mn TL'ye kadar</div><div class="tr"><div class="fl" style="width:100.0%;background:#16a34a"></div></div><div class="vl">%90</div></div><div class="kp-bar"><div class="nm">5–7 mn TL</div><div class="tr"><div class="fl" style="width:88.9%;background:#0f6b5b"></div></div><div class="vl">%80</div></div><div class="kp-bar"><div class="nm">7–10 mn TL</div><div class="tr"><div class="fl" style="width:77.8%;background:#0f6b5b"></div></div><div class="vl">%70</div></div><div class="kp-bar"><div class="nm">10–20 mn TL</div><div class="tr"><div class="fl" style="width:55.6%;background:#f59e0b"></div></div><div class="vl">%50</div></div><div class="kp-bar"><div class="nm">20 mn TL üzeri</div><div class="tr"><div class="fl" style="width:44.4%;background:#dc2626"></div></div><div class="vl">%40</div></div></div>
+<div class="info-section">
+<h2>Konut kredisi çekmeden önce bilinmesi gerekenler</h2>
+<p>Konut kredisinde sizi en çok etkileyecek iki şey faiz oranı ve ne kadar peşinat hazırlamanız gerektiğidir. İkincisini BDDK belirler.</p>
+<h3>1. Kredi oranı konutun değerine ve enerji sınıfına göre değişir</h3>
+<p>BDDK'nın 29 Ocak 2026 tarihli ve 11364 sayılı kararına göre konut edinme amaçlı kredilerde azami kredi/değer oranı iki şeye bağlıdır: konutun değeri ve Enerji Kimlik Belgesi'ndeki enerji sınıfı. Değeri 5 milyon TL'ye kadar olan konutlarda oran A-B sınıfında %90, C sınıfında %80, diğer sınıflarda %70'tir. Değer yükseldikçe oran düşer; 20 milyon TL üzerinde A-B sınıfı için %40, C sınıfı için %30, diğerleri için %20'dir. Sınırlar BDDK kararıyla değişebilir, başvurmadan önce bankanızdan teyit edin.</p>
+<h3>2. Peşinatı baştan hesaplayın</h3>
+<p>Örnek: Değeri 3.000.000 TL olan ve enerji sınıfı C olan bir konutta azami kredi oranı %80'dir. Alabileceğiniz en yüksek kredi 2.400.000 TL, hazırlamanız gereken en az peşinat 600.000 TL olur. Aynı konutun enerji sınıfı "diğer" ise oran %70'e düşer, kredi 2.100.000 TL ve peşinat 900.000 TL olur. Enerji kimlik belgesini önceden kontrol etmek bu yüzden önemlidir.</p>
+<h3>3. Taksidi örnek oranla hesaplayın</h3>
+<p>2.400.000 TL krediyi aylık %2,89 faizle 120 ayda öderseniz aylık taksit yaklaşık 71.709 TL, toplam geri ödeme yaklaşık 8.605.020 TL olur. Bu oran örnektir, bankanın teklifi başvuruya ve kredi notunuza göre değişir.</p>
+<h3>4. Faizin yanında toplam maliyete bakın</h3>
+<p>İki teklifi karşılaştırırken sadece aylık faize bakmayın. Ödeme planında yer alan toplam geri ödemeyi ve masrafları da karşılaştırın. Masrafların ayrıntısı için <a href="/konut-kredisi-masraflari-ekspertiz-tapu-harci-dosya-masrafi-dask-hayat-sigortasi.html">konut kredisi masrafları yazımıza</a>, erken kapama kararı için <a href="/konut-kredisini-erken-odemek-mantikli-mi.html">erken ödeme yazımıza</a> bakabilirsiniz.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>Konut kredisinde peşinat oranı neye göre belirlenir?</h3>
+<p>BDDK kararına göre azami kredi oranı konutun değerine ve Enerji Kimlik Belgesi'ndeki enerji sınıfına bağlıdır. Değeri 5 milyon TL'ye kadar olan konutlarda A-B sınıfı için %90, C sınıfı için %80, diğer sınıflar için %70 kredi kullanılabilir; peşinat da buna göre %10, %20 veya %30 olur.</p>
+<h3>Enerji sınıfı konut kredisini nasıl etkiler?</h3>
+<p>Enerji sınıfı düştükçe kullanılabilecek azami kredi oranı düşer. Örneğin değeri 5 milyon TL'ye kadar olan konutta A-B sınıfında %90, C sınıfında %80, diğer sınıflarda %70 kredi verilir. Enerji sınıfı Enerji Kimlik Belgesi'nden belirlenir.</p>
+<h3>3 milyon TL değerli konutta ne kadar kredi çıkar?</h3>
+<p>Konut A-B sınıfındaysa en fazla 2.700.000 TL (%90), C sınıfındaysa 2.400.000 TL (%80), diğer sınıflardaysa 2.100.000 TL (%70) kredi çıkabilir. Bankanın kendi değerlemesi ve kredi notunuz da onay tutarını etkiler.</p>
+<h3>Konut kredisi oranları değişir mi?</h3>
+<p>Evet. BDDK bu oranları kararlarla güncelleyebilir. Başvurmadan önce bankanızdan güncel kredi/değer oranını sorun.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.bddk.org.tr/Mevzuat/DokumanGetir/1327" target="_blank" rel="noopener noreferrer">BDDK Kurul Kararı 11364 (29.01.2026): Konut Kredilerinde Kredi/Değer Oranları</a></li></ul>
+<p class="upd">Bu bölüm 9 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
+</div>
+</section>
+<section class="container" style="padding-bottom:60px">
     <h2 style="font-size:20px;font-weight:900;color:#084c41;margin-bottom:6px">Diğer Finansal Araçlar</h2>
     <p style="color:#66736f;font-size:14px;margin-bottom:16px">Kampio ile tüm finansal hesaplamalarınızı yapın.</p>
     <div class="tools-grid">
