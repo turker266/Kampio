@@ -21,60 +21,92 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ECWKHQM6EG');</script>
   <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Reel getiri nedir?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Reel getiri, yatırımın nominal getirisinden enflasyonun arındırılmış halidir. Paranızın satın alma gücünün gerçekte ne kadar arttığını ya da azaldığını gösterir."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Reel getiri nasıl hesaplanır?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Fisher denklemiyle: (1 + nominal getiri) ÷ (1 + enflasyon) − 1. Örneğin %44 getiri ve %30,08 enflasyonda reel getiri yaklaşık %10,70'dir."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Faizim enflasyonu geçiyor mu nasıl anlarım?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Net getirinizi (stopaj ve vergi sonrası) yıllık enflasyonla karşılaştırın. Net getiri enflasyondan yüksekse reel getiri pozitiftir. Hesaplayıcı kesinti oranını girerek bunu sizin yerinize yapar."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Stopaj reel getiriyi nasıl etkiler?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Stopaj, faiz getirisinin bir kısmını keser ve net getiriyi düşürür. Reel getiri hesabında enflasyonla karşılaştırılması gereken tutar net getiridir. Kesinti oranını araçta girebilirsiniz."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Negatif reel getiri ne demek?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Getirinizin enflasyonun altında kaldığı anlamına gelir. Hesabınızdaki para nominal olarak artsa da aynı parayla alabildiğiniz mal ve hizmet azalır."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Bu hesaplama kesin sonuç verir mi?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Hayır. Enflasyon ve faizin yıllar boyunca sabit kalacağını varsayan bir senaryodur. Gerçek getiri ve enflasyon değişebilir, kesinti oranları araca göre farklıdır."
-      }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Reel getiri nedir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reel getiri, yatırımın nominal getirisinden enflasyonun arındırılmış halidir. Paranızın satın alma gücünün gerçekte ne kadar arttığını ya da azaldığını gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Reel getiri nasıl hesaplanır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fisher denklemiyle: (1 + nominal getiri) ÷ (1 + enflasyon) − 1. Örneğin %44 getiri ve %30,08 enflasyonda reel getiri yaklaşık %10,70'dir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Faizim enflasyonu geçiyor mu nasıl anlarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Net getirinizi (stopaj ve vergi sonrası) yıllık enflasyonla karşılaştırın. Net getiri enflasyondan yüksekse reel getiri pozitiftir. Hesaplayıcı kesinti oranını girerek bunu sizin yerinize yapar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Stopaj reel getiriyi nasıl etkiler?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Stopaj, faiz getirisinin bir kısmını keser ve net getiriyi düşürür. Reel getiri hesabında enflasyonla karşılaştırılması gereken tutar net getiridir. Kesinti oranını araçta girebilirsiniz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Negatif reel getiri ne demek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Getirinizin enflasyonun altında kaldığı anlamına gelir. Hesabınızdaki para nominal olarak artsa da aynı parayla alabildiğiniz mal ve hizmet azalır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bu hesaplama kesin sonuç verir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Enflasyon ve faizin yıllar boyunca sabit kalacağını varsayan bir senaryodur. Gerçek getiri ve enflasyon değişebilir, kesinti oranları araca göre farklıdır."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Aylık getiriyi yıllığa nasıl çeviririm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aylık getiriye 1 ekleyin, 12. kuvvetini alın ve 1 çıkarın. Örneğin aylık %2,5 için 1,025 üzeri 12 yaklaşık 1,345 eder, yani yıllık getiri yaklaşık %34,5'tir. Aylık oranı 12 ile çarpmak yanlış ve düşük sonuç verir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Reel getiri hesabında brüt mü net mi getiri kullanılır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Net getiri kullanılır. Stopaj ve diğer kesintiler düşüldükten sonra size kalan oranı enflasyonla karşılaştırın. Brüt oranla hesap yapmak reel getiriyi olduğundan yüksek gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hangi enflasyon oranını kullanmalıyım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Geçmiş dönemi değerlendiriyorsanız TÜİK'in açıkladığı yıllık TÜFE'yi kullanın. İleriye dönük bir yatırım için beklediğiniz enflasyonu girin ve sonucu birkaç farklı oranla deneyin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Net getirim enflasyonla aynıysa ne olur?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reel getiri sıfırdır. Hesabınızdaki para nominal olarak artar ama satın alma gücünüz aynı kalır. Örneğin enflasyon %30,08 iken net getiri %30,08 ise 100.000 TL bir yıl sonra yaklaşık 130.080 TL olur ve aynı sepeti alabilir."
+   }
+  }
+ ]
 }
-  </script>
+</script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,7 +115,7 @@
   "url": "https://www.kampio.com.tr/reel-getiri-hesaplama.html",
   "description": "Reel getiri hesaplama: faiz ya da yatırım getirinizin enflasyonu geçip geçmediğini Fisher denklemiyle hesaplayın. Stopaj sonrası gerçek kazancı görün.",
   "datePublished": "2026-11-23",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-09",
   "publisher": {
     "@type": "Organization",
     "name": "Kampio",
@@ -247,6 +279,22 @@
     .cmp-box { background:#f7faf9; border:1px solid #dbe8e4; border-radius:12px; padding:14px 16px; margin-bottom:16px; font-size:14px; line-height:1.6; }
     .cmp-box strong { color:#084c41; }
     .tag-cap { display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; background:#fff7e6; color:#92400e; font-size:11px; font-weight:800; }
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8951018190934845" crossorigin="anonymous"></script>
 </head>
@@ -320,7 +368,26 @@
       </div>
     </div>
   </section>
-  <section class="container" style="padding-bottom:48px">
+  <section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#f59e0b"><small>Başa baş</small><b>%30,08</b><span>Net getiri enflasyona eşit: reel getiri sıfır</span></div><div class="kp-stat" style="--c:#0f6b5b"><small>100.000 TL</small><b>140.000 TL</b><span>%40 net getiriyle 1 yıl sonra</span></div><div class="kp-stat" style="--c:#dc2626"><small>Aynı sepet</small><b>130.080 TL</b><span>Enflasyonla bugün 100.000 TL olan sepetin fiyatı</span></div><div class="kp-stat" style="--c:#16a34a"><small>Satın alma gücü</small><b>+%7,6</b><span>140.000 / 130.080 − 1</span></div></div><div class="kp-chart"><h3>Net getiri yükseldikçe reel getiri nasıl değişir?</h3><p class="cap">Yıllık enflasyon %30,08 kabul edilmiştir. Net getiri, vergi ve kesintiler düşüldükten sonraki yıllık orandır.</p><div class="kp-bar"><div class="nm">%35 net getiri</div><div class="tr"><div class="fl" style="width:24.7%;background:#0f6b5b"></div></div><div class="vl">%3,8</div></div><div class="kp-bar"><div class="nm">%40 net getiri</div><div class="tr"><div class="fl" style="width:49.8%;background:#0f6b5b"></div></div><div class="vl">%7,6</div></div><div class="kp-bar"><div class="nm">%45 net getiri</div><div class="tr"><div class="fl" style="width:74.9%;background:#0f6b5b"></div></div><div class="vl">%11,5</div></div><div class="kp-bar"><div class="nm">%50 net getiri</div><div class="tr"><div class="fl" style="width:100.0%;background:#0f6b5b"></div></div><div class="vl">%15,3</div></div></div>
+<div class="info-section">
+<h2>Reel getiriyi doğru okumak için 4 pratik not</h2>
+<p>Reel getiri hesabı basit görünür ama sonucu en çok üç şey bozar: yanlış enflasyon oranı, vergi öncesi getiriyle hesap yapmak ve aylık oranı yıla yanlış çevirmek. Aşağıdaki notlar hesaplayıcıyı daha doğru kullanmanıza yardım eder.</p>
+<h3>1. Kıyaslanacak tutar net getiridir</h3>
+<p>Bankanın ilan ettiği brüt faizden stopaj ve varsa diğer kesintiler çıkarılır. Enflasyonla kıyaslanması gereken, cebinize giren net orandır. Stopaj oranı vadeye ve ürüne göre değişir; güncel oranları <a href="/vadeli-mevduat-stopaj-hesaplama-31-aralik-yeni-yil-net-getiri.html">vadeli mevduat stopaj yazımızda</a> bulabilirsiniz.</p>
+<h3>2. Aylık getiriyi yıllığa doğru çevirin</h3>
+<p>Aylık %2,5 getiri yıllık %30 etmez. Bileşik hesapla (1,025)<sup>12</sup> − 1 = yaklaşık %34,5 olur. Aylık oranı 12 ile çarpmak getiriyi olduğundan düşük gösterir. Önce yıllığa çevirin, sonra enflasyonla kıyaslayın.</p>
+<h3>3. Geçmiş enflasyonla geleceği karıştırmayın</h3>
+<p>TÜİK'in son açıkladığı yıllık TÜFE %30,08'dir ve bu rakam geçmiş 12 ayı anlatır. Bir yıl vadeli yatırım yapıyorsanız asıl önemli olan önümüzdeki 12 ayın enflasyonudur. Bu yüzden hesaplayıcıda hem son açıklanan oranı hem de beklediğiniz oranı deneyin.</p>
+<h3>4. Kendi enflasyonunuz resmi rakamdan farklı olabilir</h3>
+<p>TÜFE bir sepet ortalamasıdır. Kirası, okulu veya akaryakıt gideri yüksek bir hane için fiyat artışı resmi rakamdan fazla olabilir. Sepetiniz farklıysa kendi gider kalemlerinizin artışını girerek hesabı bir de bu oranla tekrarlayın.</p>
+<p>Elinizdeki parayı hangi araçta değerlendireceğinize karar vermeden önce <a href="/mevduat.html">güncel mevduat oranlarını</a> karşılaştırabilir, birikim planı için <a href="/faiz-hesaplama.html">bileşik faiz aracını</a> kullanabilirsiniz.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.sbb.gov.tr/2026-yili-kasim-ayi-tuketici-ve-uretici-fiyat-gelismeleri-aciklandi/" target="_blank" rel="noopener noreferrer">TÜİK Kasım 2026 enflasyon verisi (SBB özeti)</a></li><li><a href="https://www.capital.com.tr/haberler/tum-haberler/tuik-2026-yili-kasim-ayi-enflasyon-rakamlarini-acikladi" target="_blank" rel="noopener noreferrer">TÜİK Kasım 2026 enflasyon rakamları (Capital)</a></li></ul>
+<p class="upd">Bu bölüm 9 Aralık 2026 tarihinde güncellendi. Enflasyon ve faiz oranları değişebilir; bu sayfa bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.</p>
+</div>
+</section>
+<section class="container" style="padding-bottom:48px">
     <div class="info-section faq">
       <h2>Sık Sorulan Sorular</h2>
 <details><summary>Reel getiri nedir?</summary><p>Reel getiri, yatırımın nominal getirisinden enflasyonun arındırılmış halidir. Paranızın satın alma gücünün gerçekte ne kadar arttığını ya da azaldığını gösterir.</p></details>
@@ -329,7 +396,11 @@
 <details><summary>Stopaj reel getiriyi nasıl etkiler?</summary><p>Stopaj, faiz getirisinin bir kısmını keser ve net getiriyi düşürür. Reel getiri hesabında enflasyonla karşılaştırılması gereken tutar net getiridir. Kesinti oranını araçta girebilirsiniz.</p></details>
 <details><summary>Negatif reel getiri ne demek?</summary><p>Getirinizin enflasyonun altında kaldığı anlamına gelir. Hesabınızdaki para nominal olarak artsa da aynı parayla alabildiğiniz mal ve hizmet azalır.</p></details>
 <details><summary>Bu hesaplama kesin sonuç verir mi?</summary><p>Hayır. Enflasyon ve faizin yıllar boyunca sabit kalacağını varsayan bir senaryodur. Gerçek getiri ve enflasyon değişebilir, kesinti oranları araca göre farklıdır.</p></details>
-    </div>
+    <details><summary>Aylık getiriyi yıllığa nasıl çeviririm?</summary><p>Aylık getiriye 1 ekleyin, 12. kuvvetini alın ve 1 çıkarın. Örneğin aylık %2,5 için 1,025 üzeri 12 yaklaşık 1,345 eder, yani yıllık getiri yaklaşık %34,5'tir. Aylık oranı 12 ile çarpmak yanlış ve düşük sonuç verir.</p></details>
+<details><summary>Reel getiri hesabında brüt mü net mi getiri kullanılır?</summary><p>Net getiri kullanılır. Stopaj ve diğer kesintiler düşüldükten sonra size kalan oranı enflasyonla karşılaştırın. Brüt oranla hesap yapmak reel getiriyi olduğundan yüksek gösterir.</p></details>
+<details><summary>Hangi enflasyon oranını kullanmalıyım?</summary><p>Geçmiş dönemi değerlendiriyorsanız TÜİK'in açıkladığı yıllık TÜFE'yi kullanın. İleriye dönük bir yatırım için beklediğiniz enflasyonu girin ve sonucu birkaç farklı oranla deneyin.</p></details>
+<details><summary>Net getirim enflasyonla aynıysa ne olur?</summary><p>Reel getiri sıfırdır. Hesabınızdaki para nominal olarak artar ama satın alma gücünüz aynı kalır. Örneğin enflasyon %30,08 iken net getiri %30,08 ise 100.000 TL bir yıl sonra yaklaşık 130.080 TL olur ve aynı sepeti alabilir.</p></details>
+</div>
   </section>
 </main>
 
