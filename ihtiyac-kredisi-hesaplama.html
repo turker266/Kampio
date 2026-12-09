@@ -123,6 +123,22 @@
     }
     a.page-tab{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
   .page-tab:hover{color:#084c41}
+
+.kp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.kp-stat{background:#fff;border:1px solid #dbe8e4;border-radius:14px;padding:14px 16px;border-top:4px solid var(--c,#0f6b5b)}
+.kp-stat small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#66736f;margin-bottom:6px}
+.kp-stat b{display:block;font-size:22px;font-weight:900;color:#084c41;line-height:1.15}
+.kp-stat span{display:block;font-size:12px;color:#66736f;font-weight:600;margin-top:4px}
+.kp-chart{background:#fff;border:1px solid #dbe8e4;border-radius:16px;padding:18px 18px 12px;margin:0 0 18px;box-shadow:0 4px 16px rgba(15,107,91,.06)}
+.kp-chart h3{font-size:16px;font-weight:900;color:#084c41;margin:0 0 4px}
+.kp-chart .cap{font-size:12.5px;color:#66736f;font-weight:600;margin:0 0 14px}
+.kp-bar{display:grid;grid-template-columns:130px 1fr 78px;align-items:center;gap:10px;margin-bottom:8px}
+.kp-bar .nm{font-size:13px;font-weight:800;color:#084c41;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-bar .tr{background:#eef5f3;border-radius:8px;height:22px;overflow:hidden}
+.kp-bar .fl{height:100%;border-radius:8px;min-width:4px}
+.kp-bar .vl{font-size:13px;font-weight:900;color:#084c41;text-align:right}
+@media(max-width:700px){.kp-stats{grid-template-columns:1fr 1fr}.kp-stat b{font-size:19px}.kp-bar{grid-template-columns:96px 1fr 62px;gap:6px}.kp-bar .nm{font-size:12px}}
+.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px;font-size:14px}.info-section strong{color:#084c41}.info-section .upd{font-size:13px;color:#66736f;font-weight:600;margin:14px 0 0}.info-section a{color:#0f6b5b;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -168,6 +184,38 @@
     "@type": "Answer",
     "text": "İhtiyaç ve taşıt kredilerinde erken ödeme yapıldığında kalan vadenin faizi silinir, sadece anapara ödenir. Konut kredisinde ise erken ödeme cezası uygulanabilir, bu yüzden sözleşme şartlarını kontrol etmek önemlidir."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "İhtiyaç kredisinde en fazla kaç ay vade yapılabilir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Genel sınırlara göre 125.000 TL ve altındaki kredilerde 36 ay, 125.000 TL ile 250.000 TL arasında 24 ay, 250.000 TL üzerinde 12 aydır. Sınırlar BDDK kararıyla değişebilir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vadeyi uzatmak neden toplam maliyeti artırır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vade uzadıkça anapara daha geç ödenir ve faiz daha uzun süre işler. Taksit küçülür ama toplam geri ödeme büyür. Örnek hesapta 100.000 TL kredinin toplam maliyeti 12 ayda yaklaşık 27.000 TL, 36 ayda yaklaşık 88.000 TL olur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "İki bankanın ihtiyaç kredisi teklifini nasıl karşılaştırırım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aylık faiz oranına tek başına bakmayın. Vergiler, tahsis ücreti ve diğer masraflar dahil toplam geri ödeme tutarını ve yıllık maliyet oranını karşılaştırın."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Telefon almak için kredi çekebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet, ancak cep telefonu alımı için kullanılan tüketici kredilerinde ayrı vade sınırları vardır. 1 Ekim 2026 tarihli kararla 40.000 TL ve altı telefonlarda 12 ay, üzerinde 3 ay vade uygulanır."
+   }
   }
  ]
 }
@@ -180,7 +228,7 @@
  "url": "https://www.kampio.com.tr/ihtiyac-kredisi-hesaplama.html",
  "description": "İhtiyaç kredisi hesaplama 2026: aylık taksit, toplam faiz ve geri ödeme. QNB, Odeabank, Anadolubank, Alternatif Bank, DenizBank, ING ve diğer bankaların faiz oranları karşılaştırması.",
  "datePublished": "2026-06-09",
- "dateModified": "2026-12-04",
+ "dateModified": "2026-12-09",
  "publisher": {
   "@type": "Organization",
   "name": "Kampio"
@@ -312,7 +360,37 @@
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:60px">
+  <section class="container">
+<div class="kp-stats"><div class="kp-stat" style="--c:#16a34a"><small>125.000 TL ve altı</small><b>36 ay</b><span>Azami vade</span></div><div class="kp-stat" style="--c:#0f6b5b"><small>125.000 – 250.000 TL</small><b>24 ay</b><span>Azami vade</span></div><div class="kp-stat" style="--c:#f59e0b"><small>250.000 TL üzeri</small><b>12 ay</b><span>Azami vade</span></div></div><div class="kp-chart"><h3>Vade uzadıkça taksit düşer, toplam geri ödeme artar</h3><p class="cap">Örnek: 100.000 TL kredi, aylık %3 faiz + %15 KKDF + %15 BSMV (etkin yaklaşık %3,9). Çubuklar toplam geri ödemeyi gösterir. Oran örnektir, bankanızın teklifi farklı olabilir.</p><div class="kp-bar"><div class="nm">12 ay</div><div class="tr"><div class="fl" style="width:67.7%;background:#0f6b5b"></div></div><div class="vl">127.122 TL</div></div><div class="kp-bar"><div class="nm">24 ay</div><div class="tr"><div class="fl" style="width:83.0%;background:#0f6b5b"></div></div><div class="vl">155.801 TL</div></div><div class="kp-bar"><div class="nm">36 ay</div><div class="tr"><div class="fl" style="width:100.0%;background:#dc2626"></div></div><div class="vl">187.765 TL</div></div></div>
+<div class="info-section">
+<h2>İhtiyaç kredisi çekmeden önce bakılacak 4 şey</h2>
+<p>Aylık taksit tutarı tek başına doğru karar vermeye yetmez. Aynı krediyi farklı vadelerde ve farklı bankalarda karşılaştırırken aşağıdaki noktalar toplam maliyeti en çok etkileyenlerdir.</p>
+<h3>1. Kredi tutarına göre azami vade değişir</h3>
+<p>BDDK'nın 13 Şubat 2025 tarihli ve 11152 sayılı kararıyla genel vade sınırları şöyle belirlendi: 125.000 TL ve altındaki ihtiyaç kredilerinde 36 ay, 125.000 TL ile 250.000 TL arasında 24 ay, 250.000 TL üzerinde 12 ay. Yani çok yüksek tutar çekmek vadeyi kısaltır ve taksiti büyütür. Sınırlar BDDK kararıyla değişebilir, başvurmadan önce bankanızdan teyit edin.</p>
+<h3>2. Uzun vade taksiti düşürür ama toplam maliyeti artırır</h3>
+<p>Yukarıdaki grafikte aynı 100.000 TL kredi 12 ayda yaklaşık 27.000 TL, 36 ayda yaklaşık 88.000 TL faiz ve vergi maliyeti çıkarıyor. Taksidi rahatça ödeyebileceğiniz en kısa vadeyi seçmek toplam maliyeti düşürür.</p>
+<h3>3. Faiz oranının yanında toplam geri ödemeye bakın</h3>
+<p>İki teklifi karşılaştırırken sadece aylık faize bakmayın. Tahsis ücreti, sigorta gibi ek masraflar ve vergiler toplam geri ödemeyi değiştirir. Bankaların teklif ekranlarında yer alan "yıllık maliyet oranı" ve "toplam geri ödeme" satırları karşılaştırma için daha sağlıklıdır.</p>
+<h3>4. Erken ödeme seçeneğini kullanın</h3>
+<p>Elinize fazladan para geçerse krediyi vadesinden önce kapatmak kalan faizi azaltır. Ne kadar tasarruf edeceğinizi <a href="/kredi-erken-kapama-hesaplama.html">kredi erken kapama aracımızla</a> görebilirsiniz.</p>
+<h3>Cep telefonu alımında farklı kural var</h3>
+<p>BDDK'nın 1 Ekim 2026 tarihli ve 11582 sayılı kararına göre cep telefonu alımı için kullanılan tüketici kredilerinde 40.000 TL ve altındaki telefonlarda vade 12 ay, 40.000 TL üzerindekilerde 3 aydır. Bu durum genel ihtiyaç kredisi sınırlarından ayrıdır.</p>
+<p>Kredi başvurusu öncesinde <a href="/findeks-kredi-notu-nedir-nasil-yukseltilir.html">kredi notunuzu</a> kontrol etmeniz ve <a href="/ne-kadar-kredi-cekebilirim.html">ne kadar kredi çekebileceğinizi</a> hesaplamanız faydalı olur.</p>
+<h2 style="margin-top:24px">Ek sorular</h2>
+<h3>İhtiyaç kredisinde en fazla kaç ay vade yapılabilir?</h3>
+<p>Genel sınırlara göre 125.000 TL ve altındaki kredilerde 36 ay, 125.000 TL ile 250.000 TL arasında 24 ay, 250.000 TL üzerinde 12 aydır. Sınırlar BDDK kararıyla değişebilir.</p>
+<h3>Vadeyi uzatmak neden toplam maliyeti artırır?</h3>
+<p>Vade uzadıkça anapara daha geç ödenir ve faiz daha uzun süre işler. Taksit küçülür ama toplam geri ödeme büyür. Örnek hesapta 100.000 TL kredinin toplam maliyeti 12 ayda yaklaşık 27.000 TL, 36 ayda yaklaşık 88.000 TL olur.</p>
+<h3>İki bankanın ihtiyaç kredisi teklifini nasıl karşılaştırırım?</h3>
+<p>Aylık faiz oranına tek başına bakmayın. Vergiler, tahsis ücreti ve diğer masraflar dahil toplam geri ödeme tutarını ve yıllık maliyet oranını karşılaştırın.</p>
+<h3>Telefon almak için kredi çekebilir miyim?</h3>
+<p>Evet, ancak cep telefonu alımı için kullanılan tüketici kredilerinde ayrı vade sınırları vardır. 1 Ekim 2026 tarihli kararla 40.000 TL ve altı telefonlarda 12 ay, üzerinde 3 ay vade uygulanır.</p>
+<h3>Kaynaklar</h3>
+<ul><li><a href="https://www.cnnturk.com/video/ekonomi/ihtiyac-kredisinde-yeni-donem-taksit-siniri-degistirildi-2239714" target="_blank" rel="noopener noreferrer">CNN Türk: İhtiyaç kredisinde taksit sınırı değişti</a></li><li><a href="https://www.ntv.com.tr/ntvpara/bddkdan-ihtiyac-kredisi-limitlerine-guncelleme,vx_T_G40EE6vfu_wYTNMPQ" target="_blank" rel="noopener noreferrer">NTV: Tüketici kredilerinde vade sınırı esnetildi</a></li><li><a href="https://www.donanimhaber.com/bddk-dan-cep-telefonu-kredilerinde-yeni-vade-duzenlemesi--211185" target="_blank" rel="noopener noreferrer">Donanım Haber: BDDK cep telefonu kredisi vade düzenlemesi</a></li></ul>
+<p class="upd">Bu bölüm 9 Aralık 2026 tarihinde güncellendi. Yasal düzenlemeler ve tutarlar değişebilir; bu sayfa bilgilendirme amaçlıdır, hukuki veya mali danışmanlık yerine geçmez.</p>
+</div>
+</section>
+<section class="container" style="padding-bottom:60px">
     <h2 style="font-size:20px;font-weight:900;color:#084c41;margin-bottom:6px">Diğer Finansal Araçlar</h2>
     <p style="color:#66736f;font-size:14px;margin-bottom:16px">Kampio ile tüm finansal hesaplamalarınızı yapın.</p>
     <div class="tools-grid">
