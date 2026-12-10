@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/send-welcome-email
+Disallow: /api/check-reminders
+Disallow: /api/telegram-digest
 
 Sitemap: https://www.kampio.com.tr/sitemap.xml
