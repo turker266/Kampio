@@ -83,7 +83,7 @@
   "url": "https://www.kampio.com.tr/kredi-karti-taksitli-nakit-avans-hesaplama.html",
   "description": "Kredi kartı taksitli nakit avans için aylık taksiti, toplam faizi ve ihtiyaç kredisiyle farkı hesaplayın. TCMB azami faiz oranı ve KKDF/BSMV dahil.",
   "datePublished": "2026-11-22",
-  "dateModified": "2026-12-01",
+  "dateModified": "2026-12-18",
   "publisher": {
     "@type": "Organization",
     "name": "Kampio",
@@ -308,6 +308,8 @@
       <p><strong>Örnek:</strong> 20.000 TL'yi 12 ay vadeyle, aylık %4,08 faizle çekerseniz aylık taksit yaklaşık 2.295,36 TL, toplam geri ödeme yaklaşık 27.544,33 TL olur. Aradaki 7.544,33 TL faiz ve vergidir.</p>
       <h3>Nakit avans faiz oranı (TCMB azami)</h3>
       <p>TCMB, kredi kartıyla nakit çekim ve kullanım işlemleri için azami aylık akdi faiz oranını %4,08 olarak belirlemiştir. Bankalar bu oranın altında bir oran uygulayabilir. Taksitli nakit avans kampanyalarında oran bankaya, vadeye ve kampanyaya göre değişir; bankanızın teklifindeki oranı hesaplayıcıya girerek kendi sonucunuzu görebilirsiniz.</p>
+      <h3>Taksitli nakit çekimde yeni sınırlar (BDDK, 17 Aralık 2026)</h3>
+      <p style="background:#fff7e6;border-left:3px solid #f59e0b;padding:10px 14px;border-radius:6px;font-size:14px;line-height:1.65;margin:12px 0">BDDK'nın 17 Aralık 2026 tarihli duyurusuna göre kredi kartıyla taksitli nakit çekimlerde taksit süresi en fazla 3 ay olabiliyor. Çekilebilecek tutar müşteri bazında 40.000 TL'yi geçemiyor ve kart limitinin en fazla %25'i kadar olabiliyor. Bu nedenle hesaplayıcıdaki 3 aydan uzun vadeler, bankanızın bu kararı uygulamaya aldığı tarihten sonra sunulmayabilir; hesap yalnızca karşılaştırma içindir. Kendi kartınızdaki güncel koşulları bankanızdan teyit edin.</p>
       <h3>Taksitli nakit avans mı, ihtiyaç kredisi mi?</h3>
       <p>İhtiyaç kredisi faizleri çoğu zaman nakit avans faizinden düşüktür; bu yüzden aynı tutar ve vadede ihtiyaç kredisi daha az faiz ödetebilir. Nakit avansın avantajı, başvuru ve onay beklemeden hemen kullanılabilmesidir. İhtiyaç kredisinde ise tahsis ücreti ve sigorta gibi masraflar çıkabilir. Hesaplayıcının karşılaştırma bölümü iki seçeneğin faiz maliyetini yan yana gösterir; masrafları sizin teklife göre ayrıca düşünmeniz gerekir.</p>
       <h3>Taksitsiz nakit avansta faiz nasıl işler?</h3>
@@ -389,7 +391,7 @@
       '<div class="result-item"><div class="result-item-label">Toplam faiz + vergi</div><div class="result-item-value red">' + fmt(faiz) + '</div></div>' +
       '<div class="result-item"><div class="result-item-label">Vergili aylık faiz</div><div class="result-item-value">' + pct(akdi * (1 + VERGI)) + '</div></div></div>' +
       cmp +
-      '<div class="result-note">Hesapta faiz ' + pct(akdi) + (girilen > 0 ? ' (sizin girdiğiniz)' : ' (TCMB azami oranı)') + ' alındı. Bankanızın işlem masrafı varsa ayrıca eklenir. Gerçek taksit bankanıza göre değişebilir.</div>';
+      '<div class="result-note">Hesapta faiz ' + pct(akdi) + (girilen > 0 ? ' (sizin girdiğiniz)' : ' (TCMB azami oranı)') + ' alındı. Bankanızın işlem masrafı varsa ayrıca eklenir. Gerçek taksit bankanıza göre değişebilir. BDDK\'nın 17 Aralık 2026 tarihli kararına göre taksitli nakit çekimde azami taksit süresi 3 ay, tutar ise 40.000 TL ve kart limitinin %25\'i ile sınırlıdır; 3 aydan uzun vadeleri bankanızdan teyit edin.</div>';
     show('cResult');
   }
 
