@@ -10,8 +10,8 @@
     // .html'siz adrese yönlendirir ve SEO'yu bozar. "none" adresleri olduğu gibi sunar.
     "html_handling": "none",
     "not_found_handling": "404-page",
-    // Worker yalnızca /api isteklerinde ve ana sayfada ("/") çalışır; diğer sayfalar ve görseller ücretsiz/sınırsız statik olarak sunulur.
-    "run_worker_first": ["/api/*", "/"]
+    // Worker yalnızca /api isteklerinde, ana sayfada ("/") ve banka sayfalarında (kampanyalar sunucuda sayfaya yazılır) çalışır; diğer sayfalar ve görseller ücretsiz/sınırsız statik olarak sunulur.
+    "run_worker_first": ["/api/*", "/", "/akbank.html", "/albaraka.html", "/denizbank.html", "/enpara.html", "/garanti.html", "/halkbank.html", "/ing.html", "/isbank.html", "/kuveytturk.html", "/qnb.html", "/sekerbank.html", "/vakifbank.html", "/yapikredi.html", "/ziraat.html"]
   },
   "triggers": {
     // Her gün 08:00 UTC (Türkiye saatiyle 11:00): emekli promosyonu hatırlatma e-postaları
