@@ -83,7 +83,7 @@
   "url": "https://www.kampio.com.tr/pesin-mi-taksit-mi-hesaplama.html",
   "description": "Peşin mi taksit mi sorusunu faiz ve stopajla hesaplayın: taksitin bugünkü değerini, başa baş faiz oranını ve hangisinin daha ucuz olduğunu görün.",
   "datePublished": "2026-11-26",
-  "dateModified": "2026-11-26",
+  "dateModified": "2026-12-22",
   "publisher": {
     "@type": "Organization",
     "name": "Kampio",
@@ -249,6 +249,7 @@
     .tag-cap { display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; background:#fff7e6; color:#92400e; font-size:11px; font-weight:800; }
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8951018190934845" crossorigin="anonymous"></script>
+<style>.kt-wrap{overflow-x:auto;margin:14px 0;border:1px solid #dbe8e4;border-radius:12px}.kt-wrap table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}.kt-wrap th,.kt-wrap td{padding:10px 12px;border-bottom:1px solid #e3ece9;text-align:left}.kt-wrap th{background:#f2f8f6;color:#084c41}.kt-wrap tr:last-child td{border-bottom:0}.info-section ul{margin:0 0 14px 20px}.info-section li{color:#66736f;line-height:1.75;margin-bottom:6px}</style>
 </head>
 <body>
 
@@ -300,6 +301,25 @@
       <div class="formula-box">Taksitin bugünkü değeri = Aylık taksit × (1 − (1 + i)<sup>−n</sup>) ÷ i<br>i = yıllık brüt faiz × (1 − stopaj) ÷ 12 &nbsp;·&nbsp; n = taksit sayısı</div>
       <p>Bu değer peşin fiyattan küçükse taksit, büyükse peşin ödeme daha avantajlıdır. Araç taksitlerin her ayın sonunda ödendiğini ve peşin tutarın bugün mevduata yatırılabildiğini varsayar.</p>
       <p><strong>Örnek:</strong> Peşin fiyatı 30.000 TL olan bir ürünü 6 taksitle toplam 33.000 TL'ye alırsanız aylık taksit 5.500 TL olur. Yıllık %40 brüt faizde (6 aya kadar %17,5 stopajla) taksitlerin bugünkü değeri yaklaşık 30.043 TL çıkar. Yani peşin ödemek yaklaşık 43 TL daha ucuzdur ve iki seçenek neredeyse başa baş. Başa baş faiz oranı yaklaşık %40,6'dır. Bundan yüksek bir getiri bulabiliyorsanız taksit, bulamıyorsanız peşin mantıklıdır. Bu örnekteki oranlar varsayımdır, kendi tutarlarınızı ve oranınızı girin.</p>
+      <h3>Dört farklı durumda sonuç ne çıkıyor?</h3>
+      <p>Aşağıdaki örnekler, bu sayfadaki hesaplayıcının formülüyle çıkarılmıştır. Faiz ve fiyatlar varsayımdır; kendi rakamlarınızı yukarıdaki araca girerek aynı karşılaştırmayı yapabilirsiniz.</p>
+      <div class="kt-wrap"><table>
+        <thead><tr><th>Durum</th><th>Peşin fiyat</th><th>Taksitli toplam</th><th>Mevduat faizi (brüt)</th><th>Taksitin bugünkü değeri</th><th>Sonuç</th></tr></thead>
+        <tbody>
+          <tr><td>3 taksit, vade farksız</td><td>30.000 TL</td><td>30.000 TL</td><td>%40</td><td>≈ 28.423 TL</td><td>Taksit ≈ 1.577 TL avantajlı</td></tr>
+          <tr><td>12 taksit, vade farkı var</td><td>30.000 TL</td><td>36.000 TL</td><td>%40</td><td>≈ 30.161 TL</td><td>Peşin ≈ 161 TL avantajlı (başa baş)</td></tr>
+          <tr><td>6 taksit, peşin indirimi var</td><td>20.000 TL</td><td>22.800 TL</td><td>%40</td><td>≈ 20.757 TL</td><td>Peşin ≈ 757 TL avantajlı</td></tr>
+          <tr><td>12 taksit, faiz düşünce</td><td>30.000 TL</td><td>36.000 TL</td><td>%30</td><td>≈ 31.484 TL</td><td>Peşin ≈ 1.484 TL avantajlı</td></tr>
+        </tbody>
+      </table></div>
+      <p>Tablodan çıkan sonuç şu: vade farkı olmadığında taksit, olduğunda ise çoğunlukla peşin ödeme öne çıkıyor. Mevduat faizi düştükçe taksitin avantajı da azalıyor, çünkü elinizde tuttuğunuz paranın kazandırdığı tutar küçülüyor.</p>
+      <h3>Karar vermeden önce kendinize soracağınız dört soru</h3>
+      <ul>
+        <li><strong>Peşin tutarı gerçekten kazandırabilir miyim?</strong> Hesap, paranın taksit süresi boyunca mevduatta kaldığını varsayar. Aynı para başka bir harcamaya gidecekse taksitin avantajı kâğıt üzerinde kalır.</li>
+        <li><strong>Vade farkı ya da peşin indirimi var mı?</strong> Satıcının peşin ve taksitli fiyatı farklıysa hesaplayıcıya iki gerçek tutarı da girin.</li>
+        <li><strong>Taksitleri aksatmadan ödeyebilir miyim?</strong> Taksit, kart limitinizi ve aylık bütçenizi aylar boyunca bağlar. Gecikme olursa kazanç hızla erir.</li>
+        <li><strong>Ürünün fiyatı zamanla artar mı?</strong> Fiyat artışı bekleniyorsa bugün almak, taksitle de olsa mantıklı olabilir. Bu etken hesaplamada yer almaz.</li>
+      </ul>
       <h3>Vade farksız taksit her zaman mantıklı mı?</h3>
       <p>Taksitli toplam fiyat peşin fiyatla aynıysa ve peşin tutarı faizle değerlendirebiliyorsanız taksit, matematiksel olarak lehinize olur. Yine de bazı satıcılar peşin ödemede indirim yapar. Bu durumda "taksitli toplam fiyat" ile "peşin fiyat" farklı olacağı için hesaplayıcıya gerçek tutarları girmek gerekir.</p>
       <h3>Hesapta neler hesaba katılmıyor?</h3>
