@@ -518,6 +518,85 @@ async function runTelegram(env, { send = true, tur = null, dow = null, today = n
   };
 }
 
+
+/* ───────────────────────── Banka sayfaları: kampanyaları sunucuda sayfaya yaz ─────────────────────────
+ * Amaç: Google'ın robotu JavaScript çalıştırmadan da güncel kampanyaları görsün.
+ * Tarayıcıdaki banka-kampanyalari.js aynı içeriği zaten üretiyor; burada yalnızca ilk HTML'e yazıyoruz.
+ * Hata olursa sayfa hiç dokunulmadan, olduğu gibi sunulur. */
+const BANK_PAGES = new Set(["akbank","albaraka","denizbank","enpara","garanti","halkbank","ing","isbank","kuveytturk","qnb","sekerbank","vakifbank","yapikredi","ziraat"]);
+const TR_MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+function trNorm(s) {
+  return String(s || "").toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]/g,"");
+}
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+function istanbulToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+function fmtTrDate(d) {
+  const p = String(d).split("-");
+  return parseInt(p[2], 10) + " " + TR_MONTHS[parseInt(p[1], 10) - 1] + " " + p[0];
+}
+function daysLeftFrom(today, d) {
+  return Math.round((Date.parse(d + "T00:00:00Z") - Date.parse(today + "T00:00:00Z")) / 86400000);
+}
+function campaignCardHtml(c, today) {
+  const left = daysLeftFrom(today, c.end_date);
+  const leftTxt = left <= 0 ? "Bugün bitiyor" : left === 1 ? "Yarın bitiyor" : left + " gün kaldı";
+  const terms = String(c.terms || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  const link = /^https?:\/\//i.test(c.source_url || "") ? c.source_url : "";
+  return '<div class="campaign-card">' +
+    '<div class="campaign-card-top"><h2>' + escHtml(c.title) + "</h2>" +
+    (c.reward_label ? '<span class="reward-badge">' + escHtml(c.reward_label) + "</span>" : "") + "</div>" +
+    "<p>" + escHtml(c.short_description || c.full_description || "") + "</p>" +
+    '<div class="campaign-meta">' +
+    (c.category ? '<span class="meta-tag">' + escHtml(c.category) + "</span>" : "") +
+    '<span class="meta-tag red">Son: ' + escHtml(fmtTrDate(c.end_date)) + " · " + leftTxt + "</span></div>" +
+    (terms.length ? '<ul class="terms-list">' + terms.slice(0, 5).map((x) => "<li>" + escHtml(x) + "</li>").join("") + "</ul>" : "") +
+    (link ? '<a class="campaign-link" href="' + escHtml(link) + '" target="_blank" rel="noopener noreferrer">Resmi kampanya sayfası →</a>' : "") +
+    "</div>";
+}
+async function liveCampaigns(env, ctx) {
+  const today = istanbulToday();
+  const cache = caches.default;
+  const key = new Request("https://kampio.internal/campaigns-cache?d=" + today, { method: "GET" });
+  const hit = await cache.match(key);
+  if (hit) return { today, rows: await hit.json() };
+  const ANON = env.SUPABASE_ANON_KEY || DEFAULT_ANON_KEY;
+  const r = await fetch(
+    `${SUPABASE_URL}/rest/v1/campaigns?is_active=eq.true&end_date=gte.${today}&select=id,title,bank,category,reward_label,end_date,short_description,full_description,terms,source_url&order=end_date.asc&limit=200`,
+    { headers: { apikey: ANON, Authorization: `Bearer ${ANON}` } }
+  );
+  if (!r.ok) throw new Error("campaigns " + r.status);
+  const rows = await r.json();
+  if (!Array.isArray(rows)) throw new Error("campaigns biçimi");
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(rows), { headers: { "Cache-Control": "public, max-age=600" } })));
+  return { today, rows };
+}
+async function bankPage(request, env, ctx, slug) {
+  const asset = await env.ASSETS.fetch(request);
+  try {
+    if (!asset.ok || !(asset.headers.get("Content-Type") || "").includes("text/html")) return asset;
+    const { today, rows } = await liveCampaigns(env, ctx);
+    const list = rows.filter((c) => trNorm(c.bank).indexOf(slug) !== -1);
+    if (!list.length) return asset; // boş durumda mevcut sayfa ve istemci kodu çalışsın
+    const html = list.map((c) => campaignCardHtml(c, today)).join("");
+    const next = fmtTrDate(list[0].end_date).replace(/ \d{4}$/, "");
+    const out = new HTMLRewriter()
+      .on("#bankCampaigns", { element(e) { e.setInnerContent(html, { html: true }); } })
+      .on("#bkCount", { element(e) { e.setInnerContent(String(list.length)); } })
+      .on("#bkNext", { element(e) { e.setInnerContent(next); } })
+      .transform(asset);
+    const res = new Response(out.body, out);
+    res.headers.set("Cache-Control", "public, max-age=0, s-maxage=600");
+    return res;
+  } catch (e) {
+    console.log("[bankPage] " + slug + " " + String(e));
+    return asset;
+  }
+}
+
 /* ───────────────────────── Giriş noktası ───────────────────────── */
 export default {
   async fetch(request, env, ctx) {
@@ -527,6 +606,11 @@ export default {
     // Ana sayfa: html_handling "none" olduğu için "/" otomatik index.html'e gitmez, burada yönlendiriyoruz.
     if (path === "" && (request.method === "GET" || request.method === "HEAD")) {
       return env.ASSETS.fetch(new Request(new URL("/index.html", request.url), request));
+    }
+
+    const bm = path.match(/^\/([a-z]+)\.html$/);
+    if (bm && BANK_PAGES.has(bm[1]) && (request.method === "GET" || request.method === "HEAD")) {
+      return bankPage(request, env, ctx, bm[1]);
     }
 
     if (path === "/api/gold" && request.method === "GET") return cached(request, ctx, 90, gold);
