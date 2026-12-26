@@ -3,6 +3,7 @@
 // - /api/send-welcome-email          : kayıt sonrası hoş geldin e-postası
 // - /api/check-reminders             : emekli promosyonu hatırlatmaları (HTTP: yalnızca CRON_SECRET ile; ayrıca günlük cron)
 // - /api/telegram-digest             : Telegram kanalı kampanya özeti (HTTP: CRON_SECRET ile; varsayılan önizleme, ?send=1 ile gönderir; ayrıca günlük cron)
+// - /api/feedback                    : yazı sonundaki "faydalı mıydı?" oyu ve soru/not formu (Supabase page_feedback tablosuna yazar)
 // Diğer bütün istekleri (sayfalar, görseller) Cloudflare statik dosya servisi karşılar; bu kod çalışmaz.
 //
 // Gizli anahtarlar Cloudflare panelinde Variables and Secrets bölümünde tanımlanır:
@@ -597,6 +598,66 @@ async function bankPage(request, env, ctx, slug) {
   }
 }
 
+/* ───────────────────────── Geri bildirim (faydalı mıydı? / soru) ───────────────────────── */
+const FEEDBACK_KINDS = new Set(["vote_up", "vote_down", "note", "question"]);
+
+// Aynı kişi kısa sürede çok istek atmasın: IP'nin özeti yalnızca geçici önbellekte tutulur, veritabanına yazılmaz.
+async function feedbackRateLimited(request) {
+  try {
+    const ip = request.headers.get("CF-Connecting-IP") || "anon";
+    const data = new TextEncoder().encode("kampio-fb:" + ip);
+    const h = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", data))).slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+    const key = new Request("https://rl.kampio.internal/fb/" + h, { method: "GET" });
+    const hit = await caches.default.match(key);
+    const n = hit ? parseInt(await hit.text(), 10) || 0 : 0;
+    if (n >= 8) return true;
+    await caches.default.put(key, new Response(String(n + 1), { headers: { "Cache-Control": "max-age=600" } }));
+    return false;
+  } catch (e) {
+    return false; // önbellek kullanılamazsa isteği engelleme
+  }
+}
+
+async function feedback(request, env) {
+  if (request.method !== "POST") return json({ error: "Yöntem desteklenmiyor" }, 405);
+  const origin = request.headers.get("Origin");
+  if (!originAllowed(origin)) return json({ error: "İzin yok" }, 403);
+  const cors = { "Access-Control-Allow-Origin": origin, Vary: "Origin" };
+
+  let b;
+  try { b = await request.json(); } catch (e) { return json({ error: "Geçersiz istek" }, 400, cors); }
+  if (!b || typeof b !== "object") return json({ error: "Geçersiz istek" }, 400, cors);
+  if (b.website) return json({ ok: true }, 200, cors); // gizli alan doluysa bot: sessizce yok say
+
+  const page = String(b.page || "");
+  const kind = String(b.kind || "");
+  if (!/^\/[a-z0-9-]{1,120}\.html$/.test(page) || !FEEDBACK_KINDS.has(kind)) return json({ error: "Geçersiz istek" }, 400, cors);
+
+  let message = null;
+  if (kind === "note" || kind === "question") {
+    message = String(b.message || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim();
+    if (message.length < 5) return json({ error: "Mesaj çok kısa" }, 400, cors);
+    if (message.length > 600) message = message.slice(0, 600);
+    if (/https?:\/\/|www\./i.test(message)) return json({ error: "Mesajda bağlantı olamaz" }, 400, cors);
+  }
+
+  const KEY = env.SUPABASE_SERVICE_KEY;
+  if (!KEY) return json({ error: "Kayıt şu an kapalı" }, 503, cors);
+  if (await feedbackRateLimited(request)) return json({ error: "Çok fazla istek, biraz sonra tekrar deneyin" }, 429, cors);
+
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/page_feedback`, {
+      method: "POST",
+      headers: { ...sbKeyHeaders(KEY), "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ page, kind, message }),
+    });
+    if (!r.ok) return json({ error: "Kaydedilemedi" }, 502, cors);
+  } catch (e) {
+    return json({ error: "Kaydedilemedi" }, 502, cors);
+  }
+  return json({ ok: true }, 200, cors);
+}
+
 /* ───────────────────────── Giriş noktası ───────────────────────── */
 export default {
   async fetch(request, env, ctx) {
@@ -616,6 +677,7 @@ export default {
     if (path === "/api/gold" && request.method === "GET") return cached(request, ctx, 90, gold);
     if (path === "/api/bist100" && request.method === "GET") return cached(request, ctx, 120, bist100);
     if (path === "/api/send-welcome-email") return welcomeEmail(request, env);
+    if (path === "/api/feedback") return feedback(request, env);
 
     if (path === "/api/check-reminders") {
       // HTTP ile elle çalıştırmak için CRON_SECRET zorunlu; tanımlı değilse kapalı.
