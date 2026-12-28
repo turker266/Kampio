@@ -260,10 +260,10 @@
           <div class="calc-field">
             <label>Vade</label>
             <select class="calc-select" id="calcVade">
-              <option value="1">1 Ay</option>
-              <option value="3">3 Ay</option>
-              <option value="6">6 Ay</option>
-              <option value="12">12 Ay (1 Yıl)</option>
+              <option value="32" selected>32 Gün (1 Ay)</option>
+              <option value="90">3 Ay</option>
+              <option value="180">6 Ay</option>
+              <option value="360">12 Ay (1 Yıl)</option>
             </select>
           </div>
           <div class="calc-field">
@@ -282,9 +282,9 @@
         <button class="calc-btn" onclick="calculateInterest()">Faiz Hesapla →</button>
 
         <div class="result-box" id="resultBox">
-          <div class="result-title" id="resultTitle">1.000.000 TL için 1 Aylık Faiz Hesabı</div>
+          <div class="result-title" id="resultTitle">1.000.000 TL için 32 Günlük Faiz Hesabı</div>
           <div class="result-grid" id="resultGrid"></div>
-          <p class="result-note">* Hesap, girdiğiniz oran ve vadeye göre yapılır; oranı bankanızın teklifinden alın. Başlangıçtaki 38 yalnızca örnektir. TL mevduatta stopaj 6 aya kadar %17,5, 6 ay ile 1 yıl arası %15, 1 yıldan uzun vadede %10'dur (12 aylık vade 1 yıl dilimine girer, %15 alınır). Döviz mevduatında stopaj farklıdır, bu yüzden net tutar gösterilmez. Kesin faiz ve stopaj için bankanıza danışın.</p>
+          <p class="result-note">* Hesap, girdiğiniz oran ve vadeye göre yapılır; oranı bankanızın teklifinden alın. Başlangıçtaki 38 yalnızca örnektir. TL mevduatta stopaj 6 aya kadar %17,5, 6 ay ile 1 yıl arası %15, 1 yıldan uzun vadede %10'dur (12 aylık vade 1 yıl dilimine girer, %15 alınır). 32 günlük vade, bankaların en kısa vadeli mevduat süresidir ve tablodaki oranlarla aynı hesaplanır; 3, 6 ve 12 aylık vadeler 90, 180 ve 360 gün üzerinden basit faizle hesaplanır. Döviz mevduatında stopaj farklıdır, bu yüzden net tutar gösterilmez. Kesin faiz ve stopaj için bankanıza danışın.</p>
         </div>
       </div>
     </div>
@@ -589,8 +589,8 @@
 <script>
   /* Banka oranları artık sayfada HTML olarak yazılı (kaynak linkleriyle). */
 
-  function calcMonthly(amount, annualRate, months) {
-    return amount * (annualRate / 100) * (months * 30 / 365);
+  function calcMonthly(amount, annualRate, days) {
+    return amount * (annualRate / 100) * (days / 365);
   }
 
   function formatTL(n) {
@@ -601,13 +601,14 @@
     const amount = parseFloat(document.getElementById("calcAmount").value) || 1000000;
     const vade = parseInt(document.getElementById("calcVade").value);
     const type = document.getElementById("calcType").value;
+    const vadeAd = ({32:"32 Günlük",90:"3 Aylık",180:"6 Aylık",360:"12 Aylık"})[vade];
 
     const avgRate = parseFloat(document.getElementById("calcRate").value);
     if (!(avgRate >= 0)) { alert("Lütfen faiz oranını girin."); return; }
 
     const gross = calcMonthly(amount, avgRate, vade);
     // TL mevduat stopajı: 6 aya kadar %17,5, 6 ay-1 yıl %15, 1 yıldan uzun %10 (12 aylık vade 1 yıl dilimine girer, %15). Döviz stopajı farklı olduğu için net gösterilmez.
-    const stopajOran = type === "tl" ? (vade >= 12 ? 0.15 : 0.175) : null;
+    const stopajOran = type === "tl" ? (vade >= 360 ? 0.15 : 0.175) : null;
     const net = stopajOran !== null ? gross * (1 - stopajOran) : null;
     const stopajTxt = stopajOran !== null ? String(stopajOran * 100).replace(".", ",") : "";
 
@@ -615,7 +616,7 @@
     const fmtCur = (n) => n.toLocaleString("tr-TR", { maximumFractionDigits: 0 }) + " " + currency;
 
     document.getElementById("resultTitle").textContent =
-      `${amount.toLocaleString("tr-TR")} ${currency} için ${vade} Aylık Faiz Hesabı (Girdiğiniz Orana Göre)`;
+      `${amount.toLocaleString("tr-TR")} ${currency} için ${vadeAd} Faiz Hesabı (Girdiğiniz Orana Göre)`;
 
     document.getElementById("resultGrid").innerHTML = `
       <div class="result-item">
