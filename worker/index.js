@@ -660,7 +660,23 @@ async function feedback(request, env) {
 
 /* ───────────────────────── Giriş noktası ───────────────────────── */
 export default {
+  // /api/* yanıtlarına "noindex" başlığı eklenir: bunlar veri uç noktaları, Google'da sayfa olarak dizine girmesin.
   async fetch(request, env, ctx) {
+    const res = await handle(request, env, ctx);
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      const out = new Response(res.body, res);
+      out.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return out;
+    }
+    return res;
+  },
+
+  async scheduled(event, env, ctx) {
+    return scheduledJob(event, env, ctx);
+  },
+};
+
+async function handle(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "");
 
@@ -703,10 +719,10 @@ export default {
     }
 
     return json({ error: "Bulunamadı" }, 404);
-  },
+}
 
-  // Günlük zamanlanmış görev (wrangler.jsonc > triggers.crons)
-  async scheduled(event, env, ctx) {
+// Günlük zamanlanmış görev (wrangler.jsonc > triggers.crons)
+async function scheduledJob(event, env, ctx) {
     const out = await runReminders(env);
     console.log("[check-reminders] " + out.status + " " + JSON.stringify(out.body));
     // Telegram özeti: hata olsa bile hatırlatma e-postalarını etkilemesin
@@ -716,5 +732,4 @@ export default {
     } catch (e) {
       console.log("[telegram] hata " + String(e));
     }
-  },
-};
+}
