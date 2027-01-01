@@ -204,7 +204,7 @@ function buildWelcomeHtml(activeCount, topCampaigns) {
       </div>
     </div>
     <div style="padding:24px 40px;border-top:1px solid #e5e7eb;text-align:center">
-      <p style="color:#9ca3af;font-size:12px;margin:0">© 2026 Kampio · <a href="https://www.kampio.com.tr" style="color:#0f6b5b">kampio.com.tr</a></p>
+      <p style="color:#9ca3af;font-size:12px;margin:0">© 2027 Kampio · <a href="https://www.kampio.com.tr" style="color:#0f6b5b">kampio.com.tr</a></p>
     </div>
   </div>
 </body>
